@@ -1,0 +1,67 @@
+\section{The price of a sign and a lower bound for a qubit}\label{exchange}
+We sharpen the $o(1)$ in Proposition~\ref{ordinary} to an exponential bound. The exact three-dimensional score and the six-dimensional necessary cost use the converse of Theorem~\ref{prices}.
+
+\begin{samepage}
+\begin{prop}[Exchange of outer hulls]\label{outer}
+Let $Y_0$ be as in Lemma~\ref{remove}, $\|Y\|\le1$, $Y=Y^*$. Take $r=\lfloor L^{7/6}\rfloor$ for $d=3$ or any integer $L\le r\le L^{5/4}$ for $d=6$. Then
+\begin{equation}\label{twoerrors}
+ \left.
+ \begin{aligned}
+ d=3:\quad &\sum_{\nu=\pm}p_\nu^2\operatorname{Var}_{\sigma_0\mid\Omega_\nu}Y_0\\
+ d=6:\quad &\operatorname{Var}_{\sigma_0}Y_0
+ \end{aligned}
+ \right\}\ \le CN e^{-\kappa r}+e^{C(r+L)}g_{\sigma_0}(Y_0).
+\end{equation}
+\end{prop}
+\end{samepage}
+\begin{proof}
+Use two copies of the reduced expansion as in Proposition~\ref{ordinary}. In three dimensions restrict to each same-sign pair with its unconditional weight, giving the factor $p_\nu^2$. In six dimensions use minus pairs, paying $O(p_++e^{-\kappa M_0})$ for all others. Exclude object components reaching $r$ by Lemma~\ref{walls}.
+
+In six dimensions also require that components of size at least $j_0=\lceil(\log N)^2\rceil$ have total size below $r$. Otherwise after the first exclusion there is a family of such whole components with total $j\in[r,2r)$. The combined smaller sides have volume at most $(20r)^{6/5}=o(N)$. The conditional count for prescribed whole walls and mismatches costs at most $e^{-(A-1000)j}$ per choice, with at most
+\[
+ 2^j(140N)^{j/j_0}(10^{11})^{2j}
+\]
+choices by compositions, roots and walks. Thus the same $CN e^{-\kappa r}$ error covers this exclusion.
+
+\emph{Swapping entire hulls.}
+For a minus pair complement and exchange plane flags as before. For a three-dimensional plus pair leave the flags alone. Outside the maximal hulls of Lemma~\ref{walls} both samples now have the specified exterior sign and vacant flags. All occupied columns have their supports inside the corresponding hull. Indeed a mismatch anchor has its full four-neighborhood there. A wrong selector within distance one of an exterior site would have a path to that site inside the unit box with a disagreement endpoint within distance one. Its thickening would cover that exterior site. The same reasoning puts both ends of every disagreement edge inside a single hull.
+
+Take maximal hulls and remaining singletons as blocks ordered by geometry alone. Swap the two data sets on any subset of the blocks. All disagreement edges and mismatches retain their locations and multiplicities across both copies. The joint object graph is preserved up to copy labels, since adjacency ignores these labels. A wall moves as a whole and its smaller side stays inside its block. Hence signs persist and the block partition can be recovered after the exchange. In particular exchanging the suffix after any specified block is injective on the terms using that block.
+
+The combined disagreement and mismatch counts and the product of rank factors in the new variables are invariant. Occupied columns of distinct hulls have disjoint row supports. The original weights in changed plane variables have an additional factor per plane, by \eqref{exchangeid},
+\[
+ 2^{2-k_{\mathsf B}(O)-k_{\mathsf C}(O')}
+\]
+for the new occupied sets $O,O'$. In dimension three this costs at most $e^{CL}$ in a ratio by counting all planes. In six dimensions only maximal hulls arising from components of size at least $j_0$ can support winding. Smaller hulls have volume $O(j_0^{6/5})=o(L)$, and a connected cycle cannot cross hulls. The total volume of larger maximal hulls is at most $C r^{6/5}$ since $\sum j_i^{6/5}\le(\sum j_i)^{6/5}$. Each plane with a nonzero class needs at least $L$ occupied edges, with boundedly many per site. Thus before and after exchange at most $Cr^{6/5}/L=O(r)$ planes contribute a nonconstant factor. The weight ratio for an \emph{entire suffix} is bounded by $e^{C(r+L)}$.
+
+The reduced conditional state factors over the blocks, since the occupied bulk projectors act internally and the plane slots have been traced out. In three dimensions only selectors remain. Thus the physical suffix swap takes the conditional product to precisely the exchanged term. For a given block the sum of suffix-moved terms with original weights is bounded in positive order by $e^{C(r+L)}\rho_2$ by injectivity. As in Proposition~\ref{ordinary}, telescope the full swap. Bad terms cost at most four times their weight. Good terms cost at most
+\[
+ N e^{C(r+L)}\sum_{J\ {\rm possible}}\|[U_J,Y_0\otimes I]\|_{\rho_2}^2 .
+\]
+Rooted walks count at most $CNe^{Cr}$ blocks since one connected object component of size below $r$ determines each nonsingleton hull.
+
+\emph{Swapping a hull site by site.}
+For such a $J$, $|\partial J|\le Cr$ and $|J|\le C r^{d/(d-1)}$. At most $|\partial J|/2+|J|/L=O(r)$ first-direction lines meet it, counting separately full and partial lines. Sweep in slices perpendicular to direction one, in arbitrary order within each slice. Any prefix or suffix $V$ has boundary $O(r)$. Edges to the exterior are already counted, internal axial seams cost a constant per line, and transverse cuts occur only in one partial slice of size $O(r)$.
+
+Now $U_V\rho_2 U_V^*\le e^{Cr}\rho_2$. Lift to the full product, swapping the plane slots too. The sum of terms not crossing the cut is invariant. The crossing sum has norm $O(r)$ by bounded incidence and range. Before and after exchange it commutes with the invariant sum. Bound its exponential in both directions by scalar bounds and trace out the planes. Telescoping $U_J$ into one-site swaps therefore costs at most $\mathrm{poly}(N)e^{Cr}g_{\sigma_0}(Y_0)$ in squared norm, using the swap expansion of Section~\ref{samples}. Absorbing polynomial factors gives \eqref{twoerrors}.
+\end{proof}
+
+\begin{cor}[Two cost bounds]\label{costs}
+At $a=s=\beta=1$, $\eta=5/4$, the three-dimensional Hamiltonian has $M=\C$. At $B_L=(L\log2)/2$ it has $\ell=4$, $q=\infty$ and $F_\eta(B)=3/8$. For the six-dimensional Hamiltonian, for any fixed $c,\delta_0>0$, a score at least $1/4+\delta_0$ at $e^{cL^{5/4}}$ requires cost $\Omega_{c,\delta_0}(L^{5/4})$.
+\end{cor}
+\begin{proof}
+In dimension three every whole-sample cheap Hermitian contraction $Y$ is within squared right-norm error $O(e^{-\kappa' L^{7/6}})$ of $c_+1_{\Omega_+}+c_-1_{\Omega_-}$, $|c_\pm|\le1$. Use the conditional means of $Y_0$ in \eqref{twoerrors}, dividing by one factor $p_\nu$ at cost $e^{O(L)}$ by Proposition~\ref{rare}. Discard exceptional signs and apply \eqref{removeeq}. The loss $e^{C(r+L)}$ is absorbed at every fixed gradient rate since $7/6<5/4$. Thus $M=\C$.
+
+For a sharp $P$ of finite price, $p_P\ge e^{-CL}$ on a set in $\cU$. It is whole-sample cheap and we may use its own conditional means by least squares. Since the signs commute with $\sigma$, its squared errors on them are $p_\nu c_\nu(1-c_\nu)$, $0\le c_\nu\le1$. Rounding gives a union of signs with squared error $O(e^{-\kappa' L^{7/6}})$. This union is nonempty. If $p_P\to0$ it must be the plus sign, so $p_P/p_+\to1$ and $\kappa_P=4$.
+
+Every such $P$ has scalar conditional algebra. For positive limiting probability this follows from Section~\ref{growing}. Otherwise compress a conditional representative to $PXP$, which is whole-sample cheap. Its two-sign approximation error divided in squared norm by $p_P$ still vanishes. To transfer the approximation to $W$, write $PG=GP+[P,G]$ and use relative sharpness. The minus projection is null on $W$ since $P$ approximates the plus projection with squared error $o(p_P)$. Hence only the plus scalar remains. Equations~\eqref{sharpprices} and \eqref{price} with Proposition~\ref{identify} yield $\ell=4$, $q=\infty$, $x=\chi=0$, $y=1/4$ and $F_\eta(B)=3/8$.
+
+In six dimensions for $g_\sigma(Y)\le C_\gamma e^{-\gamma h}$ take $r=\lfloor\epsilon_\gamma h\rfloor$ for sufficiently small fixed $\epsilon_\gamma>0$. Using the mean of $Y_0$ as trial scalar in \eqref{removeeq} and \eqref{twoerrors} gives
+\[
+ \operatorname{Var}_\sigma Y\le C'_\gamma e^{-\nu_\gamma h},\qquad \nu_\gamma>0 .
+\]
+For sharp $P$ this bounds $p_P(1-p_P)$. Thus no sharp sector of vanishing probability has $-\log p_P=o(h)$. At diverging caps $o(h)$ both prices are infinite. Bounded caps give the same score $1/4$ by \eqref{boundedlaw}. If the necessary cost failed, there would be a subsequence at the fixed gain and coefficient with cost divided by $h$ tending to zero. Take a free ultrafilter containing it and use these costs as caps, zero elsewhere. Either cap limit contradicts Theorem~\ref{prices}.
+\end{proof}
+
+\paragraph{Two uses of the classical sign.}
+A convex mixture of conditional thermal scores puts at most $1/4$ of its mass on nonscalar sectors, all abelian at finite price. Mixing \eqref{accept} and the whole sample attains the resulting bound $(1/4)(1/2)+(3/4)(1/4)=5/16$. Instead put reference $|0\rangle$ on $\Omega_+$ with mass $1/4$ and reference populations $1/4,1/2$ on an ordinary sample. Test the sign, returning $|0\rangle$ on plus and $|1\rangle$ otherwise. This scores $3/8-o(1)$ directly. Reduce the rare mass by $o(1)$ and adjust ordinary populations to preserve the reference if needed to meet the cap. Only one message costs anything.

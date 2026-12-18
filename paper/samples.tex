@@ -1,0 +1,76 @@
+\section{Magnets, boxes and corrected coordinates}\label{samples}
+We turn to the algebra itself. On a square torus the question already reduces to a classical distribution. In four dimensions it takes a separate argument to identify all the surviving observables.
+
+\subsection{General bounds}
+\begin{cor}[Squares and a dimension bound]\label{square}
+On square tori $M$ is abelian, so $F_\eta=1/2-(2a_*-1)_+/4$. On a $d$-torus $M=\C$ whenever $\eta>d-1$. For $H=0$ in any dimension $M=\C$ for every $\eta>0$. In either scalar case $F_\eta=1/4$.
+\end{cor}
+\begin{proof}
+By \cite[Theorem B, $p=1$]{plane}, the right norm of the commutator of two cheap Hermitian contractions on the square is bounded by a polynomial in $N$ times a fixed positive power of the sum of their $g$'s, plus $O(N^{-1})$. Thus the represented algebra commutes. Separate weak continuity extends commutation to $M$, where $r=1$.
+
+For the dimension bound, take two independent identical copies and swap the sites one at a time in lexicographic order. Each prefix has a boundary of size $O(1+L^{d-1})$ including seams. Indeed complete slabs have two flat ends, and the partially filled slab and its bounded neighborhood have at most this volume. In the sum of the two dimensionless Hamiltonians, only terms crossing this boundary change under the prefix swap. Their total norm cost is $O(1+L^{d-1})$. This extends the square sweep of \cite[Lemma 4.2]{plane}. Use the change of weight estimate \cite[Lemma 4.1]{plane} on doubled sites. For Gibbs weights $\sigma_i,\sigma_j$ whose dimensionless Hamiltonians differ by local terms of summed norms $v$ it gives, with common enlarged bounds in \eqref{rates},
+\begin{equation}\label{change}
+ \|B\|_{\sigma_i}\le e^{Cv}\|B\|^{1-\alpha}\|B\|_{\sigma_j}^\alpha .
+\end{equation}
+The one-site swap is $\sum_jF_{xj}\otimes F_{xj}$. Before conjugation by the prefix, the change of $Y\otimes I$ has product right norm at most $Cu(Y)$, by multiplying the commutator on the left by the swap. Conjugating the difference amounts to changing the weight by the prefix. For Hermitian contractions \eqref{change} and telescoping bound the distance to $I\otimes Y$ by $CN e^{C(1+L^{d-1})}u(Y)^\alpha$. Its square is twice the Gibbs variance of $Y$, proving the scalar assertion.
+
+At zero Hamiltonian the site identity $\sum_j F_{xj}Y F_{xj}=I_x\otimes\tr_xY$ makes the site contribution to $g$ equal to $2d_x$ times the squared right norm off the scalar direction there, where $d_x$ is the site dimension. In an orthogonal tensor basis each nonconstant direction is counted at least once. Thus $g$ controls the whole variance. For scalars $r=a_*=1$.
+\end{proof}
+
+\subsection{Two elementary samples}\label{products}
+For the rest of this section and Sections~\ref{exclude}--\ref{motion}, use $\beta=30$ and energy one per violated check. The periodic square magnet has a binary spin at every vertex with a penalty for each unequal nearest-neighbor bond including the seams. Mark the dual edges crossing those bonds. They form the boundary over $\F_2$ of the dual faces corresponding to flipped spins. Every such boundary occurs with exactly two spin preimages since bond differences determine the spins up to global flip.
+
+For the box we use the relative boundary geometry of the binary tesseract code \cite[pp.~2--4]{dbt} with oriented chains over $\F_3$. Let $D_L$ be the absolute path with vertices $0,\ldots,L-1$ and $R_L$ the path with vertices $0,\ldots,L$ relative to both ends. Thus $R_L$ retains all $L$ edges and only the interior vertices. Take the cubical complex
+\begin{equation}\label{box}
+ \mathcal K=R_L\otimes R_L\otimes D_L\otimes D_L .
+\end{equation}
+A cell contained in a removed facet is zero. Use the signed tensor differential, writing $\partial_i:C_i\to C_{i-1}$ in each degree. Transposing boundaries and reversing degrees interchanges the path types up to orientation. In one dimension, vertex $i$ of $D_L$ corresponds to edge $i$ of the dual $R_L$ (edges indexed by lower end), and edge $i$ to vertex $i+1$. The reverse correspondence gives the other duality. Orient dual edges to absorb the signs from the transpose and the tensor differential.
+
+The absolute path has one homology generator in degree zero and the relative path one in degree one. The latter is the sum of its oriented edges. Over a field one can split each complex into homology spaces and two-term identity maps by choosing complements of boundaries in cycles and of cycles in chains. A tensor with an identity pair contracts by the contraction on that factor with the tensor signs. Thus both boxes have $H_1=H_3=0$ and $H_2=\F_3$.
+
+Place a qutrit on every 2-cell. Write $X,Z$ for shift and clock with $ZX=e^{2\pi\ii/3}XZ$. Use the rows of $\partial_2$ as exponents of products of $X$ and the columns of $\partial_3$ as exponents of products of $Z$. Checks commute since $\partial_2\partial_3=0$. The penalty is the projector off eigenvalue one. A syndrome is the list of check eigenvalue exponents. A clock error shifts the $X$ syndrome by the signed boundary of its faces. A shift error changes the $Z$ syndrome by the dual boundary. Choose the coefficient signs of errors so these maps are the corresponding boundaries.
+
+Relations among the check generators restrict each syndrome to the image of its boundary map, since that image is the annihilator of the kernel of the transpose. Conversely all image pairs occur. Expand the zero-sector projector using independent generators of the two kinds. Only the identity has nonzero trace, so its rank is
+\[
+ 3^{\dim C_2-\operatorname{rank}\partial_2-\operatorname{rank}\partial_3}=3.
+\]
+Products of errors map this sector unitarily onto all the prescribed image pairs. Because $H_1=0$ in both boxes, these are exactly all pairs of 1-cycles. Errors supported on 2-boundaries, with the boundary coefficients, are products of checks up to phase.
+
+Take fixed numbers $m$ of independent boxes and $j$ of independent magnets. For embedding in a four-torus assign each face to its lower corner, grouping all orientations and copies at each site. Surviving relative vertices have indices $1,\ldots,L-1$ and relative edges have lower indices $0,\ldots,L-1$. Thus checks have bounded incidence and range without using the omitted bonds. Put magnets on periodic coordinate squares, or use a square torus for magnets alone. Padding with free spins is harmless as shown below. In a product Weyl basis on a grouped site, every basis element is a unitary divided by the square root of the site dimension and individual moves occur up to those bounded factors. The full site tests include joint moves.
+
+\subsection{How likely is a large defect?}
+Let $s$ collect the syndrome lists of all species, using separate lists for the two types in each box. Conditional on $s$, Gibbs trace is normalized trace on the $3^m$ logical dimensions and uniform on the $2^j$ magnet labels. The probability of $s$ is proportional to $e^{-30|s|}$, with $|s|$ the total number of occupied edges. Connect edges in one species when they share a geometric vertex, including at removed vertices. Each connected component is a relative cycle since no other component of its species has an edge at any of its vertices. We call such a labelled connected cycle a polymer. Its size is its number of edges.
+
+\begin{lem}[Large components]\label{peierls}
+For $b_L=\lfloor L/200\rfloor$ and $1\le b\le b_L$,
+\begin{equation}\label{tail}
+ \Pr\{\text{some component has size at least }b\}\le C L^4 e^{-20 b}.
+\end{equation}
+\end{lem}
+\begin{proof}
+The edge adjacency graph has degree at most 16. A walk of length $2(l-1)$ around a spanning tree from a prescribed edge records the support of any size-$l$ polymer containing that edge. Each edge has at most two nonzero labels, so $512^l$ bounds the count. In either box any specified polymer can be removed since it bounds. Deletion is injective on lists containing it and the original weight is $e^{-30l}$ times the new weight. Summing over starting edges and sizes gives the result there.
+
+On a periodic magnet every component of size below $b_L$ lifts to a contractible rectangle and separately bounds. To lift, follow a spanning tree and observe that the extra edges close walks of length less than $L$, so none can wind. The large components may wind. Their \emph{union} bounds because the whole syndrome and the small components do. Delete this union at once. For total size $l\ge b_L$, at most $2^l$ ordered compositions specify its component sizes, at most $l/b_L$ starting edges must be chosen, and the shape count is at most $512^l$. Thus the probability of such a union is at most
+\[
+ \sum_{l\ge b_L} 2^l(CL^2)^{l/b_L}512^l e^{-30l}\le C e^{-20b_L}
+\]
+for large $L$, since $\log(CL^2)/b_L\to0$ and $\log(1024)<10$. For sizes between $b$ and $b_L-1$ delete individually as before. Summing over the fixed species proves \eqref{tail}.
+\end{proof}
+
+\subsection{A common choice of logical coordinates}
+Call a component small if its size is less than $b_L$. Choose for each small component a 2-chain filling inside its coordinate box, using the sweep in Section~\ref{sweep} below. The box has spans bounded by the component size, with a possible inward enlargement by one for degenerate intervals. In each direction it meets at most one removed end. An interval relative to one end is contractible as a chain complex. Hence the local tensor complex has either an acyclic factor or only degree-zero homology. Both its 1-cycles and 2-cycles bound. For the periodic magnet use a lifted rectangle, where a 2-cycle is zero. For large components use any fillings, jointly for a winding union. These choices can be fixed once for every size.
+
+Add the fillings within each species. The corresponding Weyl errors identify the zero sector with the sector at $s$, up to a phase which cancels in conjugation. For a magnet the filling flips identify the two constant configurations with the two configurations at $s$. In these corrected coordinates let $\cB_L$ consist of the same logical matrix for every $s$, allowed to depend on the corrected signs, with identity on padding. Thus
+\begin{equation}\label{fixed}
+ \cB_L\simeq M_{3^m}(\C)\otimes\C^{2^j},
+ \qquad \tau_L|_{\cB_L}=\text{normalized matrix trace and uniform signs},
+\end{equation}
+where $\tau_L(Y)=\tr(\sigma Y)$. These operators commute with $H$.
+
+Consider any product Weyl on one grouped site, taking one syndrome list to another, both with only small components. Unchanged component fillings cancel when comparing the two coordinate identifications. Each component that merges, splits, changes label, appears or disappears must meet the changed edges or a neighboring vertex. Consequently every affected filling lies within coordinate distance $b_L+O(1)$ of the move. In each species the initial correction followed by the move and the inverse final correction has zero boundary. This 2-cycle lies in a box without opposite removed ends, or in one consistent lift on the magnet. Hence it is a check product on the code and zero on the magnet. Reordering the Weyl factors adds at most a scalar phase. Diagonal spin phases also preserve the corrected signs. The move therefore intertwines all the matrices of \eqref{fixed} on these columns.
+
+A single move affects a bounded number of penalties. It permutes syndrome lists with probability ratios bounded by a constant. The probability that either endpoint has a large component is at most $CL^4e^{-20b_L}$ by Lemma~\ref{peierls}. On those columns a commutator of contractions costs at most two in norm. Summing over all grouped site letters proves
+\begin{equation}\label{survive}
+ \sup_{Y\in\cB_L,\ \|Y\|\le1}g(Y)\le CL^8 e^{-20b_L}.
+\end{equation}
+This embeds \eqref{fixed} in $M$ at $0<\eta\le1$. We next show that it fills $M$.

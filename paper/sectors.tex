@@ -1,0 +1,100 @@
+\section{Conditioning on an unlikely preparation}\label{sectors}
+For prepared writes the thermal algebra $M$ can miss a code whose Gibbs weight is smaller than the error $e^{-\gamma h}$. We normalize on the event before testing its amplitude. In Sections~\ref{sectors}--\ref{bounded} limits are along $\cU$ unless specified. Call an error \emph{small} if it is $O(e^{-\gamma h})$ for some $\gamma>0$ on a set in $\cU$. Polynomial factors in $N+h$ and fixed positive powers of small errors preserve smallness. This is stronger than $o(1)$.
+
+\subsection{A test on the material}
+\begingroup
+\let\qquad\quad
+Put $K=\beta H$, $\Theta_v X=e^{vK}Xe^{-vK}$ and $\alpha_t=\Theta_{\ii t}$. Scalar shifts of $K$ cancel. For each Hermitian site letter $F$ in \eqref{gradient}, define the balanced letter $D_F$ and the defect $\Delta$ by
+\begin{equation}\label{balanced}
+ D_F=b(\ad_K)F,\qquad b(w)=(1+e^{w/2})^{-1},\qquad
+ \Delta(V)=\hs{[K,V]}+\max_F\hs{D_F V-VD_F^*}.
+\end{equation}
+\endgroup
+Here a function of $\ad_K$ multiplies matrix entries at energy difference $w=K_i-K_j$ by its value at $w$. In this test write $D=D_F$ when $F$ is clear. Then $D+D^*=F$, $\Theta_{1/2}D=D^*$ and $DG=GD^*$. We extend material operators by identity on any reference.
+
+\begin{itemize}
+\item A \emph{sharp sector} is a sequence of nonzero projections $P$, $p_P=\tr\sigma P$, with both $\Delta(PG/\sqrt{p_P})$ and $\hs{[P,G]}/\sqrt{p_P}$ small.
+\item A \emph{sector} is $S=\sum_{i=1}^k a_iP_i$ on orthogonal sharp sectors with $k$ fixed, $0<a_i\le1$ and $\max_i a_i=1$ at each size. The acceptances may depend on size and tend to zero. This is how the first price can detect a rare alternative in \eqref{accept}. Set
+\[
+ p_S=\tr\sigma S,\qquad W=\sqrt S\,G/\sqrt{p_S}.
+\]
+\item Take bounded Hermitian sequences $X$ with $\hs{[X,W]}$ and $\Delta(XW)$ small. Their complex span gives the \emph{conditional representatives}. Form $M_S$ using the trace $\tau_S(X)=\limu\tr WW^*X$, the trace null quotient and weak closure of the left action as for $M$. Coherences between distinct $P_i$ are allowed. There is no auxiliary register.
+\end{itemize}
+
+\paragraph{Frequency estimates.}
+A multiplier with integrable inverse Fourier kernel acts by integrating $\alpha_t$ against that kernel. For a compactly supported smooth symbol $f$, the integral of the absolute kernel with weight $1+|t|$ is at most $C(\|f\|_1+\|f^{(3)}\|_1)$ by three integrations by parts outside $[-1,1]$. Multiply by a smooth cutoff equal to one on the frequency range and supported in $[-C(N+1),C(N+1)]$. Thus $b$ has polynomial cost, $\|D\|\le\mathrm{poly}(N)$ and changing $K$ to $K'$ of comparable norm changes $D$ by at most $\mathrm{poly}(N)\|K-K'\|$, by Duhamel's formula for the unitaries.
+
+For $Y=F,D$, cut off smoothly at $R\ge1$ with transition from $R$ to $2R$ in absolute frequency. The discarded part has norm at most $\mathrm{poly}(N+R)e^{-s_0R}$ by applying the preceding bound separately on each tail to $\Theta_{\pm s_0} F$, with compensating multiplier $e^{-s_0|w|}$. The short shifts have norm at most two by the series in Section~\ref{extract}. The retained part $Y_{\rm lo}$ has $\|\Theta_{1/2}Y_{\rm lo}\|\le\mathrm{poly}(N+R)e^R$.
+
+\begin{prop}[Conditional trace and the whole sample]\label{whole}
+The conditional construction gives a finite von Neumann algebra with faithful normal trace. At $S=I$ the cheap sequences are exactly those of \eqref{gradient} up to restriction to a set in $\cU$. In particular $(M_I,\tau_I)=(M,\tau)$.
+\end{prop}
+\begin{proof}
+Finite orthogonal sums of sharp projections are sharp by the triangle inequality. Write $W$ as a sum of the normalized amplitudes with coefficients $\sqrt{a_i p_{P_i}/p_S}$. Then $\hs W=1$, and $\Delta(W)$ and $\hs{W-W^*}$ are small. Expanding the tests on $X$ gives the equivalent list
+\[
+ [X,W],\qquad [K,X]W,\qquad [D,X]W\quad\text{small in norm two}.
+\]
+For a product, move $W$ past the right factor as in \eqref{product}, using the polynomial norms of $K,D$. Apply this also in reverse order to get the adjoint. Moving $W,W^*$ past entries gives traciality in the limit by Cauchy--Schwarz. The squared seminorm is $\limu\hs{XW}^2$. The ideal and faithful closure arguments in Proposition~\ref{representation} apply unchanged.
+
+For $W=G$, \eqref{central} sends small gradient to small $\hs{[X,G]}$. Hence $\hs{[K,X]G}$ is small by $|w|\le C(1+N)|1-e^{-w/2}|$ on the spectral range. Given this last estimate, suppose $\hs{[Y,X]G}$ is small for $Y=F$ or $D$. For $Z=\alpha_{-t}X-X$,
+\[
+ \hs{ZG}\le |t|\hs{[K,X]G},\qquad
+ \hs{ZY_{\rm lo}G}\le\hs{ZG}\|\Theta_{1/2}Y_{\rm lo}\|.
+\]
+Bound $YZG$ directly and the discarded tail by its norm times $2\|X\|$. Choosing $R=\epsilon h$ with $\epsilon>0$ sufficiently small gives
+$\hs{[\alpha_t Y,X]G}\le C(1+|t|)e^{-\gamma' h}$ for some $\gamma'>0$.
+From $F$ integrate against the kernel of $b$. Conversely from $D$ integrate against $1/b$ with a \emph{new} cutoff at $\epsilon' h$, $\epsilon'$ sufficiently small compared with $\gamma'$, and restore the small $F$ tail. The site sum costs only a polynomial. This proves both inclusions.
+\end{proof}
+
+\subsection{Returning to the physical experiment}
+Let $\mathcal L_*$ be the generator on states for the contact of Section~\ref{algebra}. The next estimate controls how long a state prepared in a sector remains close to its initial value.
+
+\begin{lem}[Stability of a normalized amplitude]\label{speed}
+For $\hs V\le C$, $\|\mathcal L_*(VV^*)\|_1\le \mathrm{poly}(N)\Delta(V)$, also with a reference. Thus a small defect gives a vanishing trace norm change throughout $[0,e^{ch}]$ for some $c>0$.
+\end{lem}
+\begin{proof}
+Put $E(Y)=YV-V\Theta_{1/2}Y$. Rotating $V$ instead of $D$ bounds $\hs{E(\alpha_t D)}$ by
+\[
+ \hs{E(D)}+|t|\hs{[K,V]}(\|D\|+\|D^*\|).
+\]
+The jumps in dimensionless frequency have symbols $e^{-aw^2/\beta^2-w/4+\ii zw/\beta}$ on $F$, with reversed tilt for their adjoints. Dividing by $b$ leaves sums of Gaussians with uniformly integrable kernels including the first moment. Thus for jumps and adjoints, and their real translates, the errors cost at most $\mathrm{poly}(N)(1+|t|)\Delta(V)$. Both their norms and their half shifts are bounded. Use
+$E(YZ)=Y E(Z)+E(Y)\Theta_{1/2}Z$ for $Q$ in Section~\ref{algebra}, then the polynomial Fourier bound on the cutoff $\tanh(w/4)$ for the coherent correction. These operators and their half shifts have polynomial norm, and their errors at zero time cost $\mathrm{poly}(N)\Delta(V)$.
+
+In each gain, loss or correction term replace $YVV^*Z^*$ by
+$V\Theta_{1/2}(Y)\Theta_{1/2}(Z)^*V^*$, allowing an identity factor. H\"older gives the stated total error, using the original factor on one side and the shifted factor on the other in the two differences. The sum of middle operators is independent of $V$ and vanishes, since substitution of the invertible $G$ is exact and the Gibbs state stationary. The drift costs at most $2|s|\hs V\hs{[K,V]}/\beta$. Integrate using channel contraction on Hermitian matrices.
+\end{proof}
+
+\begin{prop}[Conditional writes and readers]\label{lift}
+Let $C,J\in M_2(M_S)$ be positive, $t(C)=1$, $\tr_2 J=1$, $t=\tr_2\otimes\tau_S$. To any fixed accuracy one can realize the reference marginal $(\id\otimes\tau_S)C$ and score $t(CJ)/2$ by a joint state and a sample reader on an interval $[0,e^{ch}]$, $c>0$, in the ultralimit. The material mean satisfies
+\begin{equation}\label{dom}
+ \bar\rho\le C_0 W^*W\le C_0\sigma/p_S
+\end{equation}
+with $C_0$ independent of accuracy for fixed $C$. Conversely a physical reader sequence on states $W^*C_L W$ with bounded conditional representatives $C_L$ gives limiting score $t(CJ)/2$ for such a $J$, where $C$ is their class.
+\end{prop}
+\begin{proof}
+Approximate $\sqrt C$ by Hermitian representatives $H_L$ of norm at most $\|\sqrt C\|+1$ using the clipping argument of Proposition~\ref{upper}. Use $W^*H_L^2W$ and normalize. Its trace approaches one to the chosen accuracy, giving \eqref{dom} by the norm bound. For sharp $P$, the material probability outside $P$ is small by $\hs{PG(I-P)}/\sqrt{p_P}$. The difference $W^*H_L-H_LW$ is small in Hilbert--Schmidt norm. Thus $\Delta(W^*H_L)$ is small and Lemma~\ref{speed} gives stability.
+
+Approximate the square root of the reader matrix and use \eqref{normalize} after squaring. For the right resolvent in the commutator formula there, commute it past $W$ with error bounded by $(\nu+t)^{-2}\hs{[S',W]}$, where $S'$ is the material partial trace before normalization. The term with this error costs an additional $(\nu+t)^{-1}$ times a polynomial in $N$ for either test $D,K$. The main term costs $(\nu+t)^{-2}$ times the original weighted commutator. Integration as in Proposition~\ref{lower} preserves smallness. The same functional calculus and moving $W$ through bounded entries give the desired pairings and marginal.
+
+In the reverse direction the functional $\limu\tr(W^*Z_L W J_L)$ of the physical adjoint matrices lies between zero and $2t$ on squares. The clipping and separation argument following \eqref{functional} gives a density $0\le J\le 2I$. Testing $I_2\otimes Z$ gives $\tr_2 J=1$. This works also on substates. In an abelian algebra $J\le I$ pointwise, hence the score is at most $1/2$ on a state. In a scalar algebra the state is $o(1)$ in trace norm from its reference marginal tensored with $W^*W$, by applying $\|W^* ZW\|_1\le\hs W\hs{ZW}$ to each centered entry.
+\end{proof}
+
+\paragraph{Making a channel.}
+Only the sum of the prepared terms needs reference $I/2$. If its marginal $R'$ differs by $e=\|R'-I/2\|>0$, mix in the product of $I/2-(R'-I/2)/(2e)$ and $\sigma$ with weight $2e/(1+2e)$ as in \eqref{repair}. This costs $O(e)$ in score and cannot increase entropy cost. By log monotonicity \eqref{dom} costs at most $-\log p_S+\log C_0$. If $\tr_2 C=1$ and the target reference is $I/2$, normalize the write matrix too by \eqref{normalize} before sandwiching. Its positive terms factor into products of conditional entries, so Lemma~\ref{speed} still applies. Use $W^*W$ as the added material state for the repair. The mean is then exactly $W^*W=GSG/p_S$ at cost at most $-\log p_S$. For sharp $P$ the cost is $-\log p_P+o(1)$ by binary data processing on $P$, since failure is small and $-\log p_P=O(N)$.
+
+\paragraph{Saturating a sector.}
+In a nonabelian $M_S$ take a noncentral projection and polar-decompose a nonzero off-diagonal corner. This gives matrix units $e_{ij}$ with $\tau_S(e_{ii})=d'>0$. For populations $\pi_0+\pi_1=1$ put
+\[
+ C_{ij}=\sqrt{\pi_i\pi_j}\,e_{ij}/d',\qquad J_{ij}=e_{ij}
+ \quad\text{on the pair}.
+\]
+Complete the reader by a constant output off the pair. These positive matrices give the prescribed diagonal reference and score $(1+2\sqrt{\pi_0\pi_1})/2$. Equal populations give score one. In a nonscalar algebra use complementary nonzero projections, assigning their normalized densities to the two pure reference basis states with equal probability. Reading the projection gives $1/2$.
+
+For these two transmissions one may keep a positive clock coefficient fixed as accuracy improves. Work inside the algebra generated by two noncommuting Hermitian representatives, or one nonscalar representative, which must exist by weak closure. For a word in the fixed list, move $W$ past each suffix once by telescoping. The errors cost a word-dependent constant times a fixed polynomial in the test norms times the original errors. Thus the rate is common to all fixed polynomials, and the resolvent step costs only a fixed polynomial too. Choose a smaller common clock rate in Lemma~\ref{speed}. Intersect the first $k$ sets in $\cU$ where the respective interval errors are at most $1/j$, $1\le j\le k$, with the uniform bound in \eqref{dom} before repair. At size $L$ take the largest successful $k\le L$, or, if none exists, use the Gibbs replacer $X\mapsto\tr(X)\sigma$, which scores $1/4$ with every reader. This gives error tending to zero on that clock.
+
+\begin{cor}[Conditional algebras on squares]\label{squarepaid}
+On square tori every $M_S$ is abelian at every power $\eta>0$, hence $q=\infty$.
+\end{cor}
+\begin{proof}
+For the bare linewidth contact, identity rotation and constant one suffice in the floor condition \cite[(F1) and Lemma 3.1]{plane} since the drift is KMS skew. Theorem D there bounds every write and reader by $1/2+1/(2N)+O(N^{-8})$ beyond polynomial time. A nonabelian sector would contradict this by the preceding transmission with unrestricted preparation.
+\end{proof}

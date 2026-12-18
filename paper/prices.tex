@@ -1,0 +1,85 @@
+\section{Why two prices suffice for growing budgets}\label{growing}
+Assume $\limu B_L=\infty$. A rare event can distinguish two messages even when its conditional algebra is scalar. For sharp sectors we therefore record whether the Gibbs probability vanishes. Define
+\begin{equation}\label{sharpprices}
+ \ell_{\rm p}=
+ \begin{cases}
+ 0 & M\ne\C,\\
+ \inf\{\kappa_P:\limu p_P=0\} & M=\C ,
+ \end{cases}
+ \qquad
+ q_{\rm p}=\inf\{\kappa_P:M_P\ \text{nonabelian}\}.
+\end{equation}
+Both infima range over sharp sectors. Proposition~\ref{identify} will recover $\ell,q$ from these data.
+
+\subsection{What one slice can return}
+Every sharp $P$ is whole-sample cheap by Proposition~\ref{whole}, since $PG=\sqrt{p_P}W$. In its own algebra $P$ is the identity. Indeed $PW=W$, $[P,W]$ is small by sharpness and $\Delta(PW)=\Delta(W)$. For any Hermitian conditional representative $X$, the compression $Y=PXP$ is conditional and also whole-sample cheap. We have $YG=\sqrt{p_P}YW$ and
+\[
+ [Y,G]=\sqrt{p_P}[Y,W]+[P,G]Y .
+\]
+Thus if $M=\C$ and $\limu p_P>0$, the variance of $P$ forces $p_P\to1$ and each such $Y$ represents a scalar also in the conditional norm. This proves $\ell_{\rm p}\le q_{\rm p}$.
+
+\begin{lem}[Below the two thresholds]\label{below}
+On good slices with $d_j^+/B_L$ bounded above by a fixed number strictly below $q_{\rm p}$, every reader sequence gives score at most $1/2+o(1)$. Below a fixed strict threshold for $\ell_{\rm p}$ one has
+\begin{equation}\label{same}
+ \|\omega_j-(\omega_j)_{\rm ref}\otimes\sigma\|_1=o(1).
+\end{equation}
+The errors are uniform over the indicated slices along $\cU$.
+\end{lem}
+\begin{proof}
+Select a slice sequence and apply Lemma~\ref{secondcut} at fixed $\epsilon$. In the first case its projection has price below $q_{\rm p}$, hence abelian algebra. In applying Proposition~\ref{lift}, the sandwich with $W'$ differs from the one with $W$ by $O(\delta)$ in trace norm for this same physical reader. The abelian bound and then $\epsilon\downarrow0$ give the score assertion.
+
+In the second case $M=\C$ and the projection cannot have vanishing probability. Thus $p_P\to1$ and the compressed coefficients are scalars in the conditional norm by the preceding argument. Use the scalar conclusion of Proposition~\ref{lift} and $\|GPG/p_P-\sigma\|_1\le2(1-p_P)$. Removing the compression costs also at most its trace error on the reference. Let $\epsilon\downarrow0$. If either uniform assertion failed, one could select a violating slice at each offending size on a set in $\cU$, contradicting the sequence argument.
+\end{proof}
+
+\begin{prop}[Sharp and randomized events]\label{identify}
+For growing caps, $\ell=\ell_{\rm p}$ and $q=q_{\rm p}$.
+\end{prop}
+\begin{proof}
+Inclusion gives $q\le q_{\rm p}$. For nonscalar $M$ the first price is zero. Otherwise let $p=p_P\to0$. Subtraction from $G$ gives sharpness of $I-P$. On sizes with $p\le1/2$ take
+\begin{equation}\label{accept}
+ S=P+\frac p{1-p}(I-P).
+\end{equation}
+It has probability $2p$ and $P$ has conditional trace $1/2$. In fact $PW=PG/\sqrt{2p}$ and $\hs{[P,W]}\le\hs{[P,G]}/\sqrt{2p}$. This proves $\ell\le\ell_{\rm p}$. Acceptance of the ordinary part tends to zero. As throughout, one may complete the sequence arbitrarily with admissible data off the chosen set of sizes.
+
+For the reverse, start with a sector of finite price $\kappa$ and the transmissions after Proposition~\ref{lift}, with fixed sufficiently good accuracy and reference repaired by a Gibbs product. Its mean is dominated by $C_0\sigma/p_S$, also after repair. This comparison write may cost \emph{more} than $B_L$ when $\kappa>1$. We apply Section~\ref{cuts} with its own cap $-\log p_S+\log C_0$, using $B_L$ only as a scaling unit. After evolution and pinching,
+$\bar\rho_0\le C_0 e^{2\delta}\sigma'/p_S$. Pinch the reference diagonal to get $\rho_0\le2 I_2\otimes\bar\rho_0$, hence $R\le 2C_0 e^{2\delta}I/p_S$. By \eqref{index}, $H(m)=o(B_L)$. For any fixed $\xi'>0$, except on mass $o(1)$ we have $-\log m_j\le\xi' B_L$ by Markov, so
+\[
+ d_j\le-\log p_S+\xi' B_L+O(1).
+\]
+If $\kappa<q_{\rm p}$ choose $\xi'$ sufficiently small. Lemma~\ref{below} bounds the score by $1/2$ in the limit, excluding a nonabelian algebra. If $\kappa<\ell_{\rm p}$, \eqref{same} makes the whole endpoint close to $I/2\otimes\sigma$, excluding a nonscalar algebra. This proves both reverse inequalities, including the case of infinite infima.
+\end{proof}
+
+\subsection{One reference for all the slices}
+Fix finite ordered thresholds $0\le a'\le q'$ strictly below the corresponding positive prices $\ell,q$, using zero for a zero price. Divide good slices according to $d_j^+/B_L$ in
+$[0,a'),[a',q'),[q',\infty)$. Write $z,y,x$ for their limiting masses, in that order. By \eqref{index},
+\[
+ x+y+z=1,\qquad q'x+a'y\le1.
+\]
+The last group's aggregate reference is $(xI+\mathbf v\cdot\boldsymbol\sigma)/2$ with $\chi=|\mathbf v|\le x$ and $\boldsymbol\sigma$ the Pauli triple. Its Bell contribution is at most $(x+\sqrt{x^2-\chi^2})/2$. Indeed diagonalize the reference and apply the conjugate rotation on the output to preserve $\Phi_2$. The matched diagonal entries are bounded by the eigenvalues $(x\pm \chi)/2$ and the off-diagonal by their geometric mean. The middle group contributes at most $y/2$ by Lemma~\ref{below}.
+
+The first group has one common decoded state, since \eqref{same} gives the \emph{same} material state $\sigma$ for all those slices. Its reference vector has length at most $\min(z,y+\chi)$ by positivity and cancellation against the other two groups. A product scores at most half the largest reference eigenvalue when its output factor has trace one. Thus the total is bounded by
+\begin{equation}\label{aggregate}
+ \frac{x+\sqrt{x^2-\chi^2}}2+\frac y2+\frac{z+\min(z,y+\chi)}4 .
+\end{equation}
+Let the thresholds increase to the prices and take a converging subsequence of the real masses and lengths. Infinite prices force the corresponding masses to zero. This covers empty groups and equal prices.
+
+If $2y+\chi>1-x$, decrease $y$ until equality or zero, adding the difference to $z$. The last two terms then have constant sum $(1-x)/2$ throughout this move. If necessary decrease $\chi$ to $1-x$ with $y=0$, improving the first term. Cost has not increased. Now $z\ge y+\chi$, so \eqref{aggregate} gives precisely the upper bound in \eqref{price}. This holds for every fixed clock coefficient.
+
+\subsection{Achieving the bound with one reader}
+First allow strict budget slack by scaling $x,y,\chi$ together by a factor just below one. Infima can then be approached at fixed accuracy. Equal finite prices permit $y=0$ as shown in Section~\ref{intro}. At $q=0$ the transmission in Section~\ref{sectors} alone suffices. Infinite prices suppress the corresponding terms.
+
+Suppose $\ell>0$. For $x>0$ choose a sharp nonabelian sector $P$ near price $q$. For $y>0$ choose a vanishing-probability sharp $P'$ near price $\ell$ by \eqref{sharpprices}. If both are needed $\ell<q$, so choose separated prices and obtain $p_P/p_{P'}\to0$. Form the following positive summands, dropping zero masses.
+\begin{itemize}
+\item With mass $x$ use the matrix units in $M_P$ with populations $(x\pm \chi)/(2x)$, contributing $(x+\sqrt{x^2-\chi^2})/2$ up to chosen accuracy.
+\item With mass $y$ use the pure reference $|0\rangle$ and material $GP'G/p_{P'}$. Return $|0\rangle$ for contribution $y/2$.
+\item With mass $z=1-x-y$ use $\sigma$ and reference populations $(z\mp(\chi+y))/(2z)$. Return $|1\rangle$ for contribution $(z+\chi+y)/4$.
+\end{itemize}
+Test $P$ first and decode on success. Otherwise test $P'$, using the last output by default. The intended outcomes have probability tending to one on their components. Sharpness and \eqref{dom} control their own tests. The $P'$ state hits $P$ with probability at most $p_P/p_{P'}$, while $\sigma$ hits either with vanishing probability. A projection succeeding with probability $1-e$ changes the unnormalized successful state by at most $2\sqrt e$ in trace norm by factoring the square root. This covers noncommuting successive tests. All branches are stable on a common interval by Lemma~\ref{speed} and Proposition~\ref{lift}.
+
+If $\ell=0<q$, take $\chi=0$ and $y=(1-x)/2$ as in Section~\ref{intro}. For scalar $M$ choose the rare $P'$ at arbitrarily small scaled price. For nonscalar $M$ use the whole-algebra classical transmission on mass $1-x$. Its mean is bounded by a fixed multiple of $\sigma$, so it triggers the preceding $P$ test with vanishing probability. This includes $q=\infty$.
+
+Repair the combined reference as in Section~\ref{sectors}. Convexity bounds cost by the sum of masses times the chosen negative log probabilities plus $O(1)$. Slack ensures the physical cap on a set in $\cU$. Use the Gibbs replacer elsewhere. Let the approximation error and then slack tend to zero. This proves \eqref{price} with the stated order of limits.
+
+\paragraph{Endpoints.}
+At $q\le1$ the score is one. At $q=\infty$ it is $1/4+\min(1/2,1/\ell)/2$, and at $\ell=0$ it is $(1+\min(1,1/q))/2$, using $1/0=\infty$ and $1/\infty=0$. Two infinite prices give $1/4$. At any cap, mixing a write with a Gibbs replacer gives
+$F_\eta(\theta B)\ge\theta F_\eta(B)+(1-\theta)/4$ for $0\le\theta\le1$ by convexity. The replacement always scores $1/4$ with the same reader.

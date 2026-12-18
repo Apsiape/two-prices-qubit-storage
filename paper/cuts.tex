@@ -1,0 +1,102 @@
+\section{Finding a sector in a general write}\label{cuts}
+A write need not specify a sector. We first divide the joint state into slices on which the likelihood relative to equilibrium varies by at most a factor of two. Then we find a projection on the material for each significant slice. Starting with the material could destroy coherences with the reference.
+
+\subsection{Rounding energy}
+Fix $c>0$. For a prepared write with $n=2$ take the regularized endpoint $\rho$ in Lemma~\ref{staticest}, \eqref{endpointtest}. This costs $o(1)$ in score, keeps the reference and obeys the material cap. Any bound $\bar\rho_{\rm in}\le C_0\sigma/p$, $C_0\ge1$, persists as well, by stationarity. We use $m,\lambda,E_v$ from Appendix~\ref{endpoint} and a bar for the material marginal.
+
+\begin{lem}[Commuting likelihood]\label{grid}
+For some $\delta=e^{-\lambda' h}$, $\lambda'>0$, one can round $K$ to a step function $K'$ with $\|K'-K\|\le\delta$ and pinch $\rho$ in its bins to a state $\rho_0$ at small trace norm cost. Denote the corresponding Gibbs data and balanced letters by primes. Write
+$\rho_0=G' R G'$ with the reference identity implicit and $\varphi'(Z)=\tr((I_2\otimes\sigma')Z)$ on joint matrices, omitting the reference on material matrices. Then $R\ge0$, $[K',R]=0$, $\varphi'(R)=1$ and
+\begin{equation}\label{like}
+ \begin{gathered}
+ D(\bar\rho_0\Vert\sigma')\le B_L+2\delta,\qquad
+ \varphi'(R\log R)\le B_L+\log2+2\delta,\\
+ \max_{D'}\hs{[D',\sqrt R]G'}\ \text{is small}.
+ \end{gathered}
+\end{equation}
+\end{lem}
+\begin{proof}
+First $\Delta(\sqrt\rho)$ is small. Indeed \eqref{endpointtest} and the product rule for local words give small $\|[K,\rho^\lambda]\|_m$, hence small $\hs{[K,\sqrt\rho]}$ by telescoping. Rotating the state power gives
+\[
+ \|E_\lambda(\alpha_t F)\|_m\le e(\rho)+
+ |t|(\|F\|+\|\Theta_\lambda F\|)\|[K,\rho^\lambda]\|_m .
+\]
+For $0\le j<m/2$ the symbol $e^{j\lambda w}b(w)$ has bounded derivatives through order three, so its Fourier cost on the frequency range is polynomial. Thus $E_\lambda(\Theta_{j\lambda}D)$ is small in norm $m$. Use H\"older in
+\[
+ D\sqrt\rho-\sqrt\rho D^*=\sum_{j<m/2}
+ \rho^{j\lambda}E_\lambda(\Theta_{j\lambda}D)
+ \rho^{(m/2-1-j)\lambda},
+\]
+where the sum starts at zero and the reciprocal exponents add to $1/2$.
+
+Use intervals of width $\delta$ with uniform random offset and bin pinching $\mathcal P$. A pair of energies is separated with probability $\min(1,|K_i-K_j|/\delta)$. Thus
+\[
+ \E\hs{\sqrt\rho-\mathcal P\sqrt\rho}^2
+ \le\delta^{-1}\hs{[K,\sqrt\rho]}\hs{\sqrt\rho}.
+\]
+Choose $\lambda'$ smaller than the commutator rate. For a good offset $(\mathcal P\sqrt\rho)^2$ is close to $\rho$ in trace norm by H\"older. Since pinching fixes the square, $\rho_0=\mathcal P\rho$ is also close, with small error. Powers--St{\o}rmer gives $\hs{\sqrt{\rho_0}-\sqrt\rho}^2\le\|\rho_0-\rho\|_1$.
+
+Round to bin centers. Then $e^{-2\delta}\sigma\le\sigma'\le e^{2\delta}\sigma$, $G'=G(I+O(\delta))$ with commuting multiplier, and $\|D'-D\|$ is small by Section~\ref{sectors}. Thus $D'\sqrt{\rho_0}-\sqrt{\rho_0}D'^*=[D',\sqrt R]G'$ is small in norm two. Pinching preserves $\sigma$, giving the first entropy bound by data processing. For the second add the mutual information, at most $2\log2$, and subtract $\log2$ for the unnormalized identity in $\varphi'$. No bound on $\|R\|$ is needed.
+\end{proof}
+
+\subsection{The first cut and the cost of the index}
+Partition the positive spectrum of $R$ into intervals $[t_j,2t_j)$, $t_j=2^{j+\theta'}$, $j\in\mathbb Z$, with one offset $\theta'\in[0,1)$. Put
+\[
+ H_j=1_{[t_j,2t_j)}(R),\qquad A_j=RH_j/t_j,\qquad
+ v_j=\varphi'(A_j),\qquad m_j=t_jv_j .
+\]
+Omit empty intervals. Then $\rho_0=\sum_j m_j\omega_j$ with $\omega_j=G'A_jG'/v_j$. The reader does not receive the slice index $j$.
+
+\begin{lem}[Joint slices]\label{firstcut}
+There is an offset and a fixed $\gamma_1>0$ such that, except for small total mass, the slices satisfy
+\begin{equation}\label{good}
+ \sum_{D'}\big(\hs{[D',H_j]G'}^2+\hs{[D',A_j]G'}^2\big)
+ \le e^{-\gamma_1 h}v_j .
+\end{equation}
+For all slices together, with $d_j=-\log v_j$,
+\begin{equation}\label{index}
+ H(m)=O(1+\log(B_L+2)),\qquad
+ \sum_j m_j d_j^+\le B_L+O(1+\log(B_L+2)),
+\end{equation}
+where $H(m)$ is Shannon entropy and $d_j^+=\max(d_j,0)$.
+\end{lem}
+\begin{proof}
+Weight the left side of \eqref{good} by $t_j$ and sum. In a common eigenbasis for $R,K'$ consider eigenvalues $a,b$ of $R$. For a uniform offset the separation probability is at most $\min(1,|\log_2(a/b)|)$ for positive $a,b$. On separation the two cut functions contribute at most $5(a+b)$ in weighted squared differences. This also covers one zero. In the same interval they contribute $(a-b)^2/t_j\le |a-b|$. Both zero give zero. Using the logarithm bound for comparable values and the trivial bound otherwise, the expectation is at most $C|\sqrt a-\sqrt b|(\sqrt a+\sqrt b)$.
+
+Multiply by $|D'_{ik}|^2\sigma'_k$ for $a=R_i,b=R_k$ and sum. Cauchy--Schwarz bounds the result by
+\[
+ C\hs{[D',\sqrt R]G'}\big(\hs{D'\sqrt R G'}+\hs{\sqrt R D'G'}\big).
+\]
+The parenthesis is at most $2\|D'\|$ by $D'G'=G'D'^*$ and $\hs{\sqrt R G'}=1$. Summing over letters and choosing an offset gives a small weighted sum. Markov's inequality with weights $m_j$ proves \eqref{good}.
+
+Now $\sum m_j\log t_j\le\varphi'(R\log R)$. The negative part of $\log t_j$ has bounded mean since $R<2t_j$ on the slice and $-a\log a\le1/e$ on $[0,1]$ with total measure two. Hence $\sum m_j|j|=O(1+B_L)$. Compare with the probability proportional to $e^{-|j|/(B_L+2)}$ on the integers by nonnegativity of relative entropy. This gives the stated bound on $H(m)$. Use $d_j=\log t_j-\log m_j\ge-\log4$ to finish. The index thus costs $O(\log B_L)=o(B_L)$ for every diverging cap, however slowly it grows.
+\end{proof}
+
+\subsection{A second cut, now on the material}
+Call slices satisfying \eqref{good} good. Select any one good slice per size on a set in $\cU$.
+
+\begin{lem}[Material projection]\label{secondcut}
+Fix $0<\epsilon<1/16$. There is a sharp $P$ with $-\log p_P=d_j+O(1)$ such that $\omega_j$ is within $4\sqrt\epsilon+4\epsilon+o(1)$ in trace norm of a sandwich $W^* C_L W$, $W=PG/\sqrt{p_P}$, with bounded positive conditional representatives supported on $P$. Rates and bounds are uniform in the selected good slices for fixed $\epsilon$.
+\end{lem}
+\begin{proof}
+Suppress $j$. We have $H\le A\le2H$ for the slice projection $H=H_j$. On the material let $Q_0=\tr_2 A\le4I$, commuting with $K'$. Its support $U$ has weight at most $2v$. In each energy bin the material support of a rank-$r'$ joint projection has rank at most $2r'$ by expanding its eigenvectors in the two reference coordinates. The Gibbs weight is constant there. Partial trace in \eqref{good} gives $\sum_{D'}\hs{[D',Q_0]G'}^2\le2 e^{-\gamma_1h}v$.
+
+Set $P=1_{Q_0\ge s'}$ with $s'\in[\epsilon,2\epsilon]$. The discarded weight in $\varphi'(Q_0)$ is at most $2\epsilon\varphi'(U)\le4\epsilon v$. Thus
+\[
+ (1-4\epsilon)v/4\le p'=\varphi'(P)\le 2v,\qquad
+ \tr\omega_j(I-P)\le4\epsilon .
+\]
+For a uniform threshold the expected squared indicator difference on eigenvalues $a,b$ of $Q_0$ is at most $|a-b|/\epsilon$ and vanishes unless at least one index lies in $U$. Apply Cauchy--Schwarz \emph{directly to this difference} with weights $|D'_{ik}|^2\sigma'_k$. The bound is
+\[
+ \epsilon^{-1}\hs{[D',Q_0]G'}
+ \big(\hs{UD'G'}+\hs{D'UG'}\big)
+ \le \epsilon^{-1}\hs{[D',Q_0]G'}\,2\|D'\|\sqrt{2v},
+\]
+using $UD'G'=UG'D'^*$. Hence some threshold has
+$\sum_{D'}\hs{[D',P]G'}^2\le v\,O(e^{-\gamma_2 h})$ for some $\gamma_2>0$.
+
+Then $W'=PG'/\sqrt{p'}$ is self-adjoint with small primed defect. Put $A_P=PAP$. All right suffixes in the commutator rule commute with $G'$ and have bounded norm. Thus $\hs{[D',A_P]G'}/\sqrt v$ is small, $[A_P,W']=0$, and $\Delta'(A_P W')$ is small. Apply this entrywise in a Hermitian reference basis. Since $p_P/p'=1+O(\delta)$ and $G=G'(I+O(\delta))$, we have $\hs{W-W'}=O(\delta)$ even for tiny $p'$. The operators in $\Delta$ have polynomial norm and change by small operator norm. This proves sharpness and conditional cheapness in the original data. Dividing an absolute operator error by $\sqrt{p'}$ would lose this conclusion.
+
+The normalized compression by $P$ costs at most $4\sqrt\epsilon+4\epsilon$ by factoring the square root of the state, then renormalizing. It equals
+$W'^* C_L W'$ for $C_L=p'A_P/\varphi'(A_P)$, a bounded matrix by the retained weight. Replacing both $W'$ by $W$ costs $O(\delta)$ in trace norm by H\"older. Finally $p_P$ is comparable to $v$, proving the price claim.
+\end{proof}

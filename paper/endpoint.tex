@@ -1,0 +1,69 @@
+\section{A static test on the joint state}\label{endpoint}
+The estimate here converts long storage to a condition on one state. It uses time homogeneity. We keep the dimension of the untouched reference (the spectator) explicit to distinguish an entropy budget from a bound on the least eigenvalue.
+
+Use integer upper bounds in \eqref{rates}. Write $\zeta=I_n/n\otimes\sigma$ and
+\[
+ m=16(2m_0+2)I_0J_0,\qquad \lambda=1/m,\qquad
+ E_v(Y)=Y\rho^v-\rho^v\Theta_v Y,\qquad e(\rho)=\max_F\|E_\lambda(F)\|_m .
+\]
+Schatten norms use ordinary trace. For faithful $\rho$ let
+$\mathcal I(\rho)=-\tr(\cL_*\rho)(\log\rho-\log\zeta)$.
+Identity extensions are implicit.
+
+\begin{lem}[Entropy production and return]\label{staticest}
+With constants independent of spectator dimension,
+\[
+ e(\rho)\le C\mathcal I(\rho)^\lambda,\qquad
+ \|\cL_*\rho\|_1\le C(1+N)^2 e(\rho)^\theta
+\]
+for some $\theta>0$. Only the first estimate requires faithfulness.
+For $\log n=O(N)$, $t\ge e^{ch}$ and any joint input $\rho_{\rm in}$,
+\begin{equation}\label{endpointtest}
+ \rho_t=(\id\otimes T_t)((1-e^{-h})\rho_{\rm in}+e^{-h}\zeta)
+ \quad\Longrightarrow\quad e(\rho_t)\le C e^{-\gamma h}
+\end{equation}
+for any $0<\gamma<c\lambda^2\theta$.
+\end{lem}
+\begin{proof}
+The first estimate is the last display of \cite[\S16, Removing the filter]{plane} at zero real and imaginary times, with the identity rotation. That estimate is pointwise in a faithful state after the time selection there. The restriction on $\log n$ in that section bounds the initial relative entropy. In the line estimate the form amplifies by expansion in spectator matrices, the scalar spectator weight cancels in the conjugations and $\|\rho^{x+\ii y}\|_{1/x}=1$ for $0<x\le1$. Thus the estimate itself is uniform in finite $n$ in every fixed spatial dimension.
+
+Put $\epsilon=e(\rho)$, initially $0<\epsilon\le1/2$. The identity
+\[
+ E_\lambda(YZ)=Y E_\lambda(Z)+E_\lambda(Y)\Theta_\lambda Z
+\]
+and $\|\Theta_\lambda\alpha_t F\|\le2$ give
+$\max_F\|E_\lambda(\alpha_t F)\|_m\le e^{C|t|}\epsilon$.
+Indeed differentiate the translates, expand $\ii[K,F]$ into a bounded sum of bounded-length words of site letters and integrate the product rule. Gr\"onwall's inequality applies in both time directions. The bound for $K$ itself is $CN\epsilon$ by the same expansion of its terms, hence $\|[K,\rho]\|_1\le CmN\epsilon$ by telescoping.
+
+For $X=J,J^*$ as in Section~\ref{algebra}, the symbol on a bare letter for $\Theta_r X$ is Gaussian times $e^{(r\mp1/4)w+\ii zw/\beta}$. Completing the square bounds the kernel integral against $e^{C|t|}$ uniformly for $0\le r\le2$, $|z|\le1$. Thus
+\[
+ \|\Theta_r\alpha_t X\|\le C,\qquad
+ \|E_\lambda(\Theta_r\alpha_t X)\|_m\le C e^{C|t|}\epsilon .
+\]
+This holds also for $X=J^*J$, $0\le r\le1$, by the product rule. Now
+\[
+ E_1(Y)=\sum_{j=0}^{m-1}\rho^{j\lambda}
+ E_\lambda(\Theta_{j\lambda}Y)\rho^{(m-1-j)\lambda}.
+\]
+Here and in shorter telescopes $\rho^0=I$ even for singular states. H\"older with reciprocal exponents $j\lambda,\lambda,(m-1-j)\lambda$ gives $\|E_1(\alpha_t X)\|_1\le C e^{C|t|}\epsilon$ for all three choices. The large shifts act only on filtered letters.
+
+For $Q$ in Section~\ref{algebra}, $\|Q\|+\|\Theta_1 Q\|\le CN$. The sine integral used in Section~\ref{applications} gives
+\[
+ B=\int_0^\infty\frac{\alpha_t Q-\alpha_{-t}Q}{\sinh(2\pi t)}\,dt .
+\]
+Below $\epsilon$ the numerator and its unit shift cost $CN^2t$ by differentiation. Up to $R=1+\log(1/\epsilon)/(2(C+1))$ use the translated $E_1$ bound with $C$ the growth exponent above. Beyond $R$ use the uniform norm bounds. Consequently
+\[
+ \|E_1(B)\|_1\le C'N^2
+ \big(\epsilon+\epsilon e^{CR}(1+|\log\epsilon|)+e^{-2\pi R}\big).
+\]
+One can take $\theta=\min(1/4,\pi/(2(C+1)))$. Moving each left coefficient through $\rho$ by $Y\rho=\rho\Theta_1 Y+E_1(Y)$ now leaves, apart from the errors and the drift, $\rho$ times an operator independent of $\rho$. It vanishes by substitution of $\zeta$ and stationarity. This proves the second estimate. For zero error take any positive upper bound and pass to zero. For large errors use the generator norm, bounded by $C(1+N)^2$ by the same integral split at one.
+
+The regularized trajectory stays above $e^{-h}\zeta$. Its initial entropy relative to $\zeta$ is $O(N)$, so some $v\le t$ has $\mathcal I(\rho_v)\le CN/t$. The two estimates give speed at most $C(1+N)^2(CN/t)^{\lambda\theta}$ there. At the endpoint the speed is no greater, since the generator commutes with the semigroup and the channel contracts Hermitian trace norm. The logarithm difference has norm $O(N+h)$ by the lower bound on the state. Hence the endpoint production is at most the speed times $O(N+h)$. The first estimate again gives \eqref{endpointtest}.
+\end{proof}
+
+\begin{prop}[Static joint-state test]\label{joint}
+Let $\log n_L=O(N)$ and use any sequence of effects on the reference and decoded output as payoffs. Under $D(E(I/n_L)\Vert\sigma)\le B_L$, the supremum over $c>0$ of the ultralimits of optimal payoffs equals the supremum of ultralimits obtained by reading immediately from states $\rho_L$ with the same material cap, reference $I/n_L$ and $e(\rho_L)$ small.
+\end{prop}
+\begin{proof}
+For the upper bound use \eqref{endpointtest} on near optimizers. The change costs at most $2e^{-h}$ and preserves the cap by convexity, stationarity and data processing. For the reverse, such a state is a normalized Choi state. Integrating the speed bound gives vanishing change throughout $[0,e^{ch}]$ for any $0<c<\theta\gamma$ when $e(\rho_L)\le C e^{-\gamma h}$. Use the Gibbs replacer on exceptional sizes. This argument transfers values after optimizing the coefficient. It need not retain a prescribed coefficient. In particular the optimum in this convention is independent of the fixed linewidth parameter and drift.
+\end{proof}

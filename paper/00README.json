@@ -1,0 +1,52 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/alternating.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/cases.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/local.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/split.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/compare.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/dual.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/incidence.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/table3.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/table6.json",
+      "usage": "ignore"
+    }
+  ]
+}

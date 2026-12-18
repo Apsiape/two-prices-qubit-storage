@@ -1,0 +1,56 @@
+\section{Every late read has a static description}\label{extract}
+At a time of low dissipation we keep the joint state with its reference and absorb the remaining evolution into the reader. For this reduction a Gibbs-stationary evolution needs only a lower bound on dissipation, the \emph{one-sided floor} \eqref{floor}.
+
+\begin{prop}[Upper reduction]\label{upper}
+Fix $n,k$ and $c>0$. Every ultralimit of output states for thermal writes and readers at $T=e^{ch}$ has the form \eqref{static}. This holds also for a Gibbs-stationary Markov evolution with a one-sided floor
+\begin{equation}\label{floor}
+ -\Re\langle X,\cL_v X\rangle_K\ge r_0\cD(X)\qquad(r_0>0)
+\end{equation}
+on all material matrices at each time, with a size-independent $r_0$, piecewise continuous generator and channel propagators.
+\end{prop}
+\begin{proof}
+\emph{One time for the whole state.}
+Let $\rho_v$ be the joint state at time $v$ and $X_v=\zeta^{-1/2}\rho_v\zeta^{-1/2}=nD_v$. Both marginals persist by stationarity and trace preservation, so $0\le X_v\le n^2 I$. Write $K_v=\id\otimes\cL_v$ on observables. Since $\tr(\rho_v O)=\langle X_v,O\rangle_K$, differentiation gives $\dot X_v=K_v^\sharp X_v$ for the KMS adjoint at every regular time. In particular $\Re\langle X_v,K_v^\sharp X_v\rangle_K=\Re\langle X_v,K_v X_v\rangle_K$. For a Hermitian basis $(P_i)$ orthonormal under ordinary reference trace, expansion gives
+\begin{equation}\label{split}
+ \cD_\zeta\Big(\sum_i P_i\otimes X_i\Big)=\frac1n\sum_i\cD_\sigma(X_i).
+\end{equation}
+The same splitting holds for the left side of \eqref{floor}, squared KMS norms and $g$. Thus stationarity and \eqref{floor} suffice here even without symmetry or spatial assumptions on $\cL_v$. We obtain
+\[
+ -\partial_v\kms{X_v}^2\ge2r_0\cD_\zeta(X_v),\qquad
+ \int_0^T\cD_\zeta(X_v)\,dv\le \frac{n^4}{2r_0}.
+\]
+Here $\kms X\le\|X\|$ by Schatten H\"older. Choose a time $v$ with form at most $n^4/(2r_0T)$. Compose the reader with the propagator from $v$ to $T$.
+
+\emph{From a filtered test to a site test.}
+Apply \cite[Lemma 3.2]{plane} to the coefficients of $X_v$ in \eqref{split}. Each has norm at most $K=n^2\sqrt n$ by $\|P_i\|_1\le\sqrt n$ and form at most $n\cD_\zeta(X_v)$. For $K>0$, rescaling to norm at most four costs the factor $(K/4)^{1-\alpha}$, because the tested commutator has degree one and the form to power $\alpha/2$ has degree $\alpha$. With the exponents of \eqref{rates}, recombining the fixed list gives
+\[
+ \kms{[F_{xj}(t),X_v]}\le C e^{C|t|}T^{-\alpha/2},\qquad
+ \kms{[H,X_v]}\le CN T^{-\alpha/2}.
+\]
+We use the smoothing and interpolation arguments in the proof of \cite[Proposition 3.4]{plane} before any assumption on the score. Average $X_v(t)$ with a standard Gaussian density to obtain $X$. Positivity, order and both marginals persist. Integrating the Hamiltonian derivative gives $\kms{X-X_v}\le CN T^{-\alpha/2}$. This also bounds the trace norm of the state change, by factoring off $\zeta^{1/4}$ on each side. Moving time onto the test gives $\kms Y\le CT^{-\alpha/2}$ for $Y=[F_{xj},X]$.
+
+To estimate the right norm, we need the other edge of an interpolation strip. At imaginary time $\beta s_0$ the letter has norm at most two. Indeed the order-$j$ coefficient of its nested commutator series for $\beta H$ is bounded by $(2m_0 I_0 J_0)^j$ since at step $i$ the support has at most $im_0$ sites. For $X$ the same conjugation shifts the Gaussian contour by $\ii\beta s_0$ entrywise, costing $e^{(\beta s_0)^2/2}$ in absolute integral. Thus $\|\zeta^{-s_0}Y\zeta^{s_0}\|\le C$. Interpolate $\zeta^zY\zeta^{1/2-z}$ in Hilbert--Schmidt norm from $\Re z=-s_0$ to $1/4$ at zero. Imaginary powers are unitary, and the scalar three-lines bound applied to each norm-one functional gives weight $4s_0/(1+4s_0)$ to the small estimate. Squaring and summing yields
+\begin{equation}\label{extracted}
+ g(X)\le CN T^{-\xi},\qquad
+ u(X)\le C\sqrt N\, e^{-c\xi h/2}.
+\end{equation}
+Consequently $X/n$ has cheap Hermitian coefficients in the basis $(P_i)$ at every rate $\gamma<c\xi/2$ with $\gamma>0$. Their classes define $D$ in \eqref{static}. Indeed the marginal constraints pass to the limit, and positivity follows by testing on columns of cheap representatives, dense in the trace Hilbert space.
+
+\emph{An unrestricted reader.}
+Write $J_L$ for the matrix of the remaining reader's adjoint, $0\le J_L\le kI$. There is no small-gradient condition on its entries. Define on matrices of cheap representatives
+\begin{equation}\label{functional}
+ \ell(Z)=\limu\tr\!\left[(I_k\otimes G)Z_L(I_k\otimes G)J_L\right].
+\end{equation}
+Then $0\le\ell(W^*W)\le k\,t_k(W^*W)$. Cauchy--Schwarz for $\ell$ makes it continuous in trace $2$-norm and zero on null vectors. We show that its extension has a bounded density.
+
+For later use we give the approximation detail at any matrix size. A bounded self-adjoint target $A$ in the closure can be approximated in trace $2$-norm by self-adjoint elements $B$ of the represented algebra, by density and symmetrization. Clip $B$ to an interval containing the spectrum of $A$, obtaining $C$. Then $t_k((B-C)(C-A))\ge0$ by the upper and lower spectral tails of $B$ and the order bounds on $A$. Hence clipping cannot increase the distance. For each $B$ choose one uniformly bounded self-adjoint lift $(B'_L)$, symmetrizing a lift if necessary. Approximate clipping by a real polynomial uniformly on $[-\sup_L\|B'_L\|,\sup_L\|B'_L\|]$. The polynomials may depend on $B$. Applied to the chosen lifts with errors tending to zero, they give a common physical norm bound from the fixed clipping interval. Apply this to $Z^{1/2}$ and square. The squares converge in trace $2$-norm by boundedness, proving
+\[
+ 0\le\ell(Z)\le k\,t_k(Z)\qquad (0\le Z\in M_k(M)).
+\]
+
+The order interval $\mathcal I=[0,kI]$ in $M_k(M)$ is closed in the real Hilbert space of self-adjoint trace $2$-vectors. Indeed a converging sequence there is uniformly operator bounded and acts as a strongly Cauchy sequence on every bounded column by traciality. Density extends this to all columns. Its strong limit belongs to the interval and represents the limiting vector. If the Riesz vector of $\ell$ were outside $\mathcal I$, Hilbert space separation would strictly separate it from that interval. The separating vector can be approximated by a bounded self-adjoint $Z$ while preserving strictness since $\mathcal I$ is bounded in trace $2$-norm. Yet
+\[
+ \ell(Z)\le k\,t_k(Z_+)=\sup_{J\in\mathcal I}t_k(ZJ),
+\]
+using $k$ times the positive spectral projection. Thus $\ell(Z)=t_k(ZJ)$ for some $J\in\mathcal I$, also on complex matrices by linearity. This functional is normal. Testing $I_k\otimes A$ in \eqref{functional} gives $\tau(A)$, so $\tr_kJ=I$ by density and faithfulness. For $P=E_{ab}$ and $Q=E_{ij}$ use $Z=E_{ji}\otimes D_{ba}$ in \eqref{functional}. The limiting pairing is $\tau(D_{ba}J_{ij})$ as in \eqref{static}. The smoothing cost vanishes uniformly over readers by trace norm contraction.
+\end{proof}

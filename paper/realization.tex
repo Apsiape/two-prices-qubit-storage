@@ -1,0 +1,83 @@
+\section{From the trace algebra back to the sample}\label{realize}
+A site operator in the contact can spread over a large region. Cutting off that region would risk paying for its volume. We instead move time evolution onto the stored observable. Its commutator with $G$ controls the cost regardless of how far the site operator travels.
+
+\begin{lem}[Cost of Hamiltonian motion]\label{spread}
+For bounded Hermitian $X$, allowing a fixed reference, let $\delta=d_G(X)$ with the corresponding weight. Put
+\[
+ c_\beta=\sup_{q\in\R,\ w\ne0}
+ \frac{|e^{\ii qw}-1|}{(1+|q|)|1-e^{-\beta w/2}|},
+ \qquad
+ m_{a,\beta}=\int_{-1}^1\frac{dz}{2}\int_{\R}
+ \frac{\E(1+|t+z+V|)}{\beta\cosh(2\pi t/\beta)}\,dt
+\]
+where $V$ is Gaussian of mean zero and variance $2a$. Both are finite. For each Hermitian site letter $A=F_{xj}$,
+\begin{align}
+ \kms{[H,X]}&\le (2/\beta)\delta,\label{drift}\\
+ \kms{[A(q),X]}^2
+ &\le 2\gs{[A,X]}^2+16\|A\|^2\|X\|c_\beta(1+|q|)\delta,\label{letter}\\
+ \cD(X)&\le u(X)^2+16d_0^2N\|X\|c_\beta m_{a,\beta}\delta,\label{reverse}
+\end{align}
+where $d_0$ bounds site dimension and the right norm includes the reference when present.
+\end{lem}
+\begin{proof}
+In an energy basis let $p_i$ be weight eigenvalues and $w=E_i-E_j$. Then
+\[
+ |\sqrt{p_i}-\sqrt{p_j}|=2(p_ip_j)^{1/4}|\sinh(\beta w/4)|,
+\]
+giving \eqref{drift}. For $|\beta w|\le1$ use $|e^{\ii qw}-1|\le |qw|$ and the linear lower bound on the denominator's exponential difference. Outside this range the numerator is bounded by two and the difference is bounded away from zero. Thus $c_\beta<\infty$ and $Y=X(-q)-X$ satisfies $\gs Y\le c_\beta(1+|q|)\delta$ entrywise in squared sum.
+
+Cauchy--Schwarz in the two indices gives $\kms Z^2\le\gs Z\gs{Z^*}$. In particular $\kms{[A,X]}\le\gs{[A,X]}$ by skew adjointness. For $AY$ we have $\gs{AY}\le\|A\|\gs Y$ and $\gs{YA}\le2\|X\|\|A\|$. The KMS norms of these two products agree by adjunction. Consequently
+\[
+ \kms{[A(q),X]}^2=\kms{[A,X+Y]}^2
+ \le2\gs{[A,X]}^2+8\kms{AY}^2,
+\]
+which proves \eqref{letter}. The tested letter in \eqref{form} is $\E A(t+z+V)$. Jensen's inequality and the kernel mass $1/2$ give \eqref{reverse} since there are at most $Nd_0^2$ letters of norm at most one. The integral defining $m_{a,\beta}$ converges by the Gaussian and exponential tails.
+\end{proof}
+
+For a written state with ratio $X$ the trace norm change by time $t$ is bounded by
+\begin{equation}\label{interval}
+ \|\rho_t-\rho_0\|_1
+ \le\sqrt{t\,\cD(X)/2}+(2/\beta)|s|t\,d_G(X).
+\end{equation}
+Indeed test against a Hermitian contraction $O$ and differentiate $\langle X,O_v\rangle_K$ where $O_v=e^{v\cL}O$. Cauchy--Schwarz for the symmetric form and then in time gives the square root term because
+$\int_0^t\cD(O_v)\,dv\le\kms O^2/2\le1/2$. Move the skew drift to $X$ and apply \eqref{drift} and $\kms{O_v}\le1$. Duality proves \eqref{interval}. The drift and sampler need not commute. For $u(X)\le Ce^{-\gamma h}$, \eqref{central} and \eqref{reverse} make the bound vanish uniformly up to $e^{ch}$ whenever $0<c<\alpha\gamma$. The one-sided floor gives no control of this upper estimate.
+
+\begin{prop}[Exact thermal realization]\label{lower}
+For every feasible pair in \eqref{static} and every $\eps>0$, there exist $c>0$ and one thermal write and reader per size for which the ultralimit of the maximum trace norm distance of the output from $\omega$ on $[0,e^{ch}]$ is at most $\eps$.
+\end{prop}
+\begin{proof}
+Approximate the positive square roots of $D$ and $J$ as in the proof of Proposition~\ref{upper}. For each take the physical matrix $A=R^*R$ of a bounded approximation $R$ at size $l=n$ or $k$ in the matrix index. Its class approaches the target in trace $2$-norm. To enforce the partial trace exactly fix $\nu>0$ and use
+\begin{equation}\label{normalize}
+ S=\tr_l A,\quad K=(S+\nu I)^{-1/2},\quad
+ A'=(I_l\otimes K)(A+\nu I_l\otimes I/l)(I_l\otimes K).
+\end{equation}
+This gives $A'\ge0$ and $\tr_l A'=I$. Two continuity statements are needed.
+
+\emph{Gradient on the sample.}
+With $R_t=(S+(\nu+t)I)^{-1}$ we have
+\[
+ K=\pi^{-1}\int_0^\infty t^{-1/2}R_t\,dt,\qquad
+ [F,R_t]=-R_t[F,S]R_t,\qquad
+ d_G(R_t)\le(\nu+t)^{-2}d_G(S).
+\]
+In the commutator with a site test, move the right resolvent past $G$. This gives
+\[
+ \gs{[F,R_t]}\le
+ (\nu+t)^{-2}\gs{[F,S]}+2\|F\|\|S\|(\nu+t)^{-3}d_G(S).
+\]
+Integration, the site sum and \eqref{central} show that $K$ is cheap. Equation~\eqref{product} gives cheap entries of $A'$. Uniform approximation with a fixed error by itself would not preserve an exponential rate.
+
+\emph{Value in the limit.}
+For fixed $\nu$, uniform polynomial approximation on the common bounded spectral interval identifies the class of $K$ with the inverse square root in $M$. The same approximation and telescoping powers give continuity in trace $2$-norm on bounded sets. At the target, $S=I$ and \eqref{normalize} just mixes in $I_l\otimes I/l$ with weight $\nu/(1+\nu)$. Choose $\nu$ small and then the two root approximations sufficiently close.
+
+The written matrix $D'_L$ may still have reference marginal $R'_L=(\id\otimes\varphi)D'_L$ with $\delta_L=\|R'_L-I_n/n\|>0$. In that case set
+\begin{equation}\label{repair}
+ \Gamma_L=\frac{I_n}n-\frac{R'_L-I_n/n}{n\delta_L},\qquad
+ D''_L=\frac{D'_L+n\delta_L \Gamma_L\otimes I}{1+n\delta_L}.
+\end{equation}
+The norm bound and trace make $\Gamma_L$ a density matrix. Substitution gives both identities of \eqref{choi} exactly. For zero error keep $D'_L$. The added term has zero gradient, and the state changes by at most $2n\delta_L/(1+n\delta_L)$ in trace norm. The ultralimit of $\delta_L$ is arbitrarily small by the trace $2$-approximation.
+
+At time zero move $G$ across each cheap entry in the physical pairings, at cost $o(1)$ by \eqref{central} and Hilbert--Schmidt Cauchy--Schwarz. The resulting product moments approach \eqref{static} to any prescribed accuracy. There are only finitely many matrix entries of the output, so this suffices in trace norm. All choices of approximants are now fixed. Take a common positive gradient rate for $X=nD''_L$ and apply \eqref{interval}, followed by trace norm contraction under the reader. This proves the assertion with the very same channels throughout the interval.
+\end{proof}
+
+Taking near maximizers at each size in Proposition~\ref{upper} and using Proposition~\ref{lower} for the other direction reduces Theorem~\ref{law} to the supremum of $t_2(DJ)/2$ in \eqref{static}. An optimum in the closure need only be approximated by physical channels. Their thermal constraint holds exactly at every size.

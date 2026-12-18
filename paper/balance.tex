@@ -1,0 +1,57 @@
+\section{The cost of balancing the reference}\label{balance}
+We now work in any finite von Neumann algebra equipped with a faithful normal tracial state. The only structural input is the standard type decomposition \cite[III.1.4 and III.1.5.12--13]{blackadar} into homogeneous $M_b(Z_b)$ and a finite type II part. In a homogeneous summand, matrix units and traciality give normalized matrix trace followed by the trace on the center. No separability hypothesis is needed. On the type II part one can embed $M_2(\C)$ unitally. Indeed take a maximal orthogonal family of pairs of equivalent orthogonal projections. A nonzero remainder has a noncommutative corner, hence a projection with a nonzero off-diagonal corner there. Polar decomposition supplies another pair. Summing the partial isometries therefore halves the unit.
+
+\subsection{The price of a bias in one block}
+Drop the global reference constraint temporarily. In a block of size $b$, write $\tr_bD=(bI_2+v\cdot P)/2$ for the reduction onto the reference, where $P$ is the Pauli triple and $s_b=|v|$. In this expression $\tr_b$ traces out the material. The normalized bias length is $s_b/b$.
+
+\begin{lem}[One matrix block]\label{block}
+Let $D,J\ge0$ in $M_2(M_b(\C))$ have partial trace $I_b$ over the qubit. For $b=2k+u_b$ with $u_b\in\{0,1\}$,
+\begin{equation}\label{blockbound}
+ \frac{\tr(DJ)}{2b}\le 1-\frac{u_b}{2b}-\frac{|s_b-u_b|}{4b}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $t_i$ be the decreasing eigenvalues of $D$ including zeros and put $\Delta=2k-\sum_{i\le k}t_i$. Both matrices have trace $b$ and lie between zero and $2I$. In the eigenbasis of $D$, filling the diagonal budget of $J$ from the largest eigenvalue down gives
+\[
+ \tr(DJ)\le2\sum_{i\le k}t_i+u_b t_{k+1}.
+\]
+If a normalized eigenvector has reference Bloch length $l_i$, its material reduction has largest eigenvalue $(1+l_i)/2$ by Schmidt decomposition. The material marginal of $D$ is the identity. Thus $t_i(1+l_i)/2\le1$. The leading $k$ terms contribute a vector of length at most $\Delta$. For even $b$ the other terms have total mass $\Delta$, giving $s_b\le2\Delta$ and $\tr(DJ)\le 2b-2\Delta$, as required.
+
+For odd $b$ put $e=\sum_{i>k+1}t_i$. Then $t_{k+1}=1+\Delta-e$, the trace bound is $2b-1-\Delta-e$, and $s_b\le1+2\Delta$. The leading $k$ material Schmidt supports together occupy at most $2k=b-1$ dimensions. A unit vector perpendicular to them has expectation one in the full material marginal. The tail beyond $k+1$ contributes at most $e$ to that expectation. Consequently
+\[
+ t_{k+1}(1+l_{k+1})/2\ge1-e,\qquad t_{k+1}l_{k+1}\ge1-\Delta-e.
+\]
+Subtracting the leading and tail contributions gives $s_b\ge1-2\Delta-2e$, hence $|s_b-1|\le2(\Delta+e)$. This includes $b=1$ and proves the bound even if the writer mixes the unpaired coordinate coherently with all the others.
+\end{proof}
+
+A complementary estimate works on any summand with its trace normalized to one. If the normalized reference bias has length $l$, rotate its basis to put
+\[
+ D=\begin{pmatrix} A&B\\B^*&C\end{pmatrix},\quad
+ C=I-A,\quad \tau(C)=(1-l)/2 .
+\]
+We rotate $J$ as well. Increasing $A$ to $I$ preserves positivity, so the Schur complement gives $B^*B\le C$. Thus
+\[
+ t_2(D^2)=1-2\tau(AC)+2\tau(B^*B)\le2-l.
+\]
+Since $t_2(J^2)\le2$, Cauchy--Schwarz bounds the score by $\sqrt{1-l/2}\le1-l/4$. In particular even a type II summand pays for taking up a bias from elsewhere.
+
+\subsection{From blocks to arbitrary centers}
+\begin{prop}[Static optimum]\label{opt}
+For any finite von Neumann algebra with faithful normal tracial state, the maximum of $t_2(DJ)/2$ under \eqref{static} with $n=k=2$ is $1-r/2-(2a_*-r)_+/4$ with \eqref{weights}.
+\end{prop}
+\begin{proof}
+Retain the homogeneous parts $b\le B_0$ and treat their complement as one summand with the preceding universal estimate. In each retained center use finite joint spectral partitions of the real and imaginary parts of the entries of $D,J$. Average those entries with the normalized central trace on each piece. These averages preserve positivity at matrix level by testing scalar vectors. They preserve both material constraints and the global reference marginal exactly. Refining to arbitrarily small spectral intervals approximates each entry in norm, so the objective converges. If there is a maximizing atom and its size is retained, separate it as one piece.
+
+For a piece of trace $w$, its actual weighted reference vector has length $x=ws_b/b$ and its preferred length is $y=wu_b/b$. On the complement take $x=wl$ and $y=0$. With $r_{B_0}=\sum y$, the bounds give
+\[
+ \text{score}\ \le 1-\frac{r_{B_0}}2-\frac14\sum |x-y|.
+\]
+The actual vectors sum to zero, so each length $x_i$ is at most $\sum_{j\ne i}x_j$. It follows that $\sum_j|x_j-y_j|\ge (2y_i-r_{B_0})_+$. Use the maximizing atom when present, then let the mesh tend to zero and $B_0$ tend to infinity. If $a_*=0$ the nonnegative adjustment alone suffices. This gives the upper bound.
+
+For equality pair coordinates within each matrix algebra and use the unital qubit on the type II part. Put $D=J=2\Phi_2$ on every pair in its matrix coordinates. Each gives conditional score one and zero bias. The residual coordinate projections have total trace $r$. If $r>0$, keep each atom intact and partition the diffuse residual part by central projections within each odd size into pieces of residual trace at most $r/2$. Indeed every nonzero diffuse remainder can be split until it contains a small positive piece. A maximal disjoint collection therefore exhausts it and is countable by faithfulness and finiteness of the trace.
+
+Give these residual pieces planar vectors of lengths their weights, to sum to zero. If $a_*>r/2$, shorten the largest to $r-a_*$ and point all others oppositely. Otherwise the original lengths close. For a finite list of total $R$ and maximum $a$, attainable resultant lengths form $[(2a-R)_+,R]$. Adding length $b$ to a resultant $x$ gives $[|x-b|,x+b]$, so the new minimum is the distance from $b$ to the old interval and the maximum is $R+b$. There are no gaps by continuity on the connected product of direction circles. This proves the assertion by induction. For a countable list, take directions minimizing finite partial resultants and extract a coordinatewise converging subsequence. Summability bounds all tails, so the limiting vectors close.
+
+On a residual coordinate put in $D$ the qubit density with Bloch vector equal to its assigned vector divided by its weight, and in $J$ a top eigenprojection of rank one. For normalized length $l$ the score is $(1+l)/4$. Full lengths give $1/2$ and shortening costs exactly $(2a_*-r)_+/4$ overall. The bounded direct sums obey \eqref{static}. When $r=0$ the paired part already suffices.
+\end{proof}
+Together with Propositions~\ref{upper} and~\ref{lower} this proves Theorem~\ref{law}.

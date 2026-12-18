@@ -1,0 +1,137 @@
+\section{Two arrangements with equal bulk weights}\label{tables}
+We construct the material of Theorem~\ref{hidden} and a classical three-dimensional example using the same plane interactions. Both use $a=s=\beta=1$ and $\eta=5/4$. A homology factor makes one arrangement rare. The bulk weights cancel, so a competing patch gains nothing from its volume.
+
+\subsection{The local rule}
+Use binary cubical chains on a periodic grid. A $j$-cell has a base site and $j$ positive coordinate directions. The boundary $\partial_j$ sums both faces in each direction over $\F_2$. Transposes use these bases. Put a selector $b_x\in\{-,+\}$ at each site. Each row of Table~\ref{checklists} pairs two lists indexed by the same cells. A column specifies a Pauli check on the qubits (slots) indexed by its nonzero rows. Anchor checks and slots at their cell bases.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}llllc@{}}
+\toprule
+Pair & Column index & List $\mathsf B$ & List $\mathsf C$ & Target\\
+\midrule
+Bulk Z & 4-cells & $\partial_4$, Z on 3-cells & $\partial_5^t$, Z on 5-cells & $+$\\
+Bulk X & 2-cells & $\partial_3^t$, X on 3-cells & $\partial_2$, Z on 1-cells & $+$\\
+Plane & edges & $\partial_1$, Z on vertices & $\partial_2^t$, Z on squares & $-$\\
+\bottomrule
+\end{tabular*}
+\caption{Pauli checks and target selector signs. The six-dimensional Hamiltonian uses all three pairs. The three-dimensional Hamiltonian uses only the plane pair.}\label{checklists}
+\end{table}
+Each plane in directions 1 and 2 has its own pair and two-dimensional boundary maps. In six dimensions the two bulk $\mathsf B$ lists share their 3-cell qubits and form a toric code. All other slots are distinct. This gives $1+20+6+6+1+1=35$ qubits per site and $2(15+15+2)=64$ checks. In three dimensions omit both bulk pairs, leaving three qubits and four checks per site. The checks commute by $\partial^2=0$ or disjointness, and $\mathsf B\mathsf C^t=0$ for each pair.
+
+Fix $A=10^6$. Penalize every disagreeing nearest-neighbor selector bond by $A$, counting undirected bonds once. For each check $U$ add
+\begin{equation}\label{rule}
+ -\log\big(e^{-At}I+\sqrt2\,e^{-A(1-t)}(I+U)/2\big),
+ \qquad t=1_{\{b_{\rm anchor}=\text{target}\}}.
+\end{equation}
+The selector acts diagonally. These are bounded terms since the logarithm's argument is at least $e^{-A}I$. The rule is translation invariant with supports within maximum distance one of their anchors. The bath acts on every slot.
+
+\paragraph{Expanding the Gibbs operator.}
+Choose the projector term or the identity term in each factor of $e^{-H}$. Call the first choice an occupied flag. For occupied sets $O,O'$ on the two lists put $f_{\mathsf B}(O)=|O|/2-r_{\mathsf B}(O)$ with $r_{\mathsf B}(O)$ the binary rank on those columns. Let $m(b)$ count selector disagreements and $q_f$ flag mismatches with the local target $t$. The data $\xi$ consisting of selectors and flags have probabilities proportional to
+\begin{equation}\label{expansion}
+ w(\xi)=e^{-A(m(b)+q_f)}\prod_{\rm pairs}2^{f_{\mathsf B}(O)+f_{\mathsf C}(O')} .
+\end{equation}
+Indeed the normalized trace of occupied projectors is $2^{-r}$ for total independent rank $r$. In the product expansion reorder the commuting checks on shared slots into X and Z products. Identity requires both binary sums to vanish and then has positive sign. Conditional on $\xi$, take the selector projector times the normalized joint satisfied projector, including normalized identities on unused slots. This mixture is exactly $\sigma$. Flags only index the expansion. In particular the reader cannot use them.
+
+\subsection{Where the volume term goes}
+For a pair on $n$ columns indexed by $I$, put
+\[
+ b_\partial=n-r_{\mathsf B}(I)-r_{\mathsf C}(I),\qquad
+ k_{\mathsf B}(O)=\dim\operatorname{im}\big(\ker \mathsf B\cap\F_2^O\to\ker \mathsf B/\operatorname{row} \mathsf C\big)
+\]
+and define $k_{\mathsf C}$ by exchange. The following is the binary form of torus duality and balanced plaquette random-cluster duality of Duncan and Schweinhart \cite[Theorems 14 and 18, (5)]{ds}, written with two lists at cluster parameter two.
+\begin{lem}[Complement and exchange]\label{dual}
+For $\mathsf B\mathsf C^t=0$ and complements in $I$,
+\begin{equation}\label{exchangeid}
+ \begin{aligned}
+ k_{\mathsf B}(O)+k_{\mathsf C}(O^c)&=b_\partial,\\
+ f_{\mathsf B}(O)+f_{\mathsf C}(O')-f_{\mathsf B}((O')^c)-f_{\mathsf C}(O^c)&=k_{\mathsf B}(O)+k_{\mathsf C}(O')-b_\partial .
+ \end{aligned}
+\end{equation}
+\end{lem}
+\begin{proof}
+Projection of $\operatorname{row} \mathsf C$ onto $O^c$ has kernel of dimension $|O|-r_{\mathsf B}(O)-k_{\mathsf B}(O)$. Hence
+$r_{\mathsf C}(O^c)=n-r_{\mathsf B}(I)-b_\partial-|O|+r_{\mathsf B}(O)+k_{\mathsf B}(O)$.
+Substitution with the exchanged formula proves both identities. In particular the second difference has magnitude at most $b_\partial$. It equals $-b_\partial$ when both occupied sets carry no class and $+b_\partial$ when both vacant sets carry no class for the opposite matrices.
+\end{proof}
+
+\paragraph{Sizes of cycles and fillings.}
+On a circle cut one edge. Send every vertex to the vertex just after the cut, the cut edge to the whole circle and other edges to zero. Denote this chain map by $p$. Send each vertex by $H_1$ to the path to it from the chosen vertex on the cut-open circle and edges to zero. Then $\partial H_1+H_1\partial=1-p$, also on the cut edge. In dimension $d$ take the tensor product $P_0$ of these maps $p_i$ and the sum $H_0$ of
+\[
+ p_1\otimes\cdots\otimes p_{i-1}\otimes H_{1,i}\otimes 1^{\otimes(d-i)} .
+\]
+The homotopy identity telescopes to $1-P_0$. The image has zero differential and one coordinate torus per direction set, fixed by $P_0$. Therefore the degree-$j$ homology dimension is $\binom{d}{j}$. Transverse dual cells identify the transposed complex with the dual grid in complementary degrees. Thus $b_\partial=15$ per bulk pair and $2$ per plane. The 3-cell code has $20$ logical qubits.
+
+Choose the cuts independently and uniformly. A cell has expected image size one under $P_0$ since a projected edge survives with probability $1/L$ and contributes $L$. Under $H_0$ the expected size is at most $dL$. A nonzero degree-$j$ class projects to at least $L^j$ cells for every choice, so it needs at least that many cells. A null cycle $z$ has $P_0 z=0$ and hence a filling of size at most $dL|z|$ by choosing cuts with at most the mean size. These bounds hold also on the dual grid. Each component of a cycle under common-face adjacency is itself a cycle by parity at each face. On the dual grid use the dual adjacency. In particular a nontrivial logical Pauli needs at least $L^3$ cells, by the primal and dual 3-chain bounds.
+
+\begin{lem}[Regional comparison]\label{regional}
+For $|U|\le N/2$ let $p_U=|\partial U|$ count nearest-neighbor cut edges. Flip selectors in $U$ and exchange and complement both flags at all indices anchored there. The exponent of two in \eqref{expansion} changes by at most $1000p_U$. If all cut edges disagree, the old weight divided by the new is at most $\exp(-(A-1000\log 2)p_U)$.
+\end{lem}
+\begin{proof}
+First
+\begin{equation}\label{iso}
+ |U|^{(d-1)/d}\le10p_U,\qquad |U|\le10Lp_U .
+\end{equation}
+For nonempty $U$ some coordinate omission has projection size at least $|U|^{(d-1)/d}$. Expand entropies of the projections of a uniform point by the chain rule, conditioning each term on all earlier coordinates for a lower bound. Their sum is at least $(d-1)\log |U|$. At most $|U|/L$ fibers are full. The others that meet $U$ contribute at least two boundary edges each. This gives $p_U\ge2(1-2^{-1/d})|U|^{(d-1)/d}$ and \eqref{iso}.
+
+Delete rows meeting columns on both sides of the cut in the touched pairs. Each row has incident columns based at its own anchor and possibly nearest neighbors, so deleted rows are anchored at cut endpoints. There are at most $20+6+20+6+1+1=54$ row slots per site counting both lists on shared qubits. Thus at most $108p_U$ rows are deleted. Retained rows split between the two sides and retain orthogonality there. The sum of their two defects is at most the original defect plus the number deleted, by adding ranks and column counts.
+
+There are at most $p_U$ partial planes and at most $|U|/L^2\le10p_U$ full ones touched. Original defects thus sum to at most $30+22p_U$. Apply \eqref{exchangeid} inside and leave the outside unchanged. Restoring rows in both configurations costs at most twice the number deleted. For nonempty $U$, $30+22p_U+3\cdot108p_U\le1000p_U$. The empty case is immediate. Mismatch counts are preserved, proving the weight estimate.
+\end{proof}
+
+\subsection{Defects conditional on either arrangement}
+Put $M_0=\lfloor L^{3/2}\rfloor$ in six dimensions and $\lfloor L^{5/4}\rfloor$ in three. Group disagreement edges into walls by common-square adjacency. Each wall is a cocycle by parity around each square. Below $M_0<L^{d-1}$ it is a cut by the dual cycle bound. Its smaller side $U_W$ has size at most $(10|W|)^{d/(d-1)}=o(N)$ by \eqref{iso}. If all walls are below cutoff, the exterior sign $s'$ is defined by
+\[
+ b_x=s'(-1)^{\sum_W 1_{\{x\in U_W\}}} .
+\]
+Indeed removing the cuts leaves a constant. Let $\Omega_\pm$ denote these two events including the cutoff, and $p_\pm$ their probabilities. They concern only selectors.
+
+In one copy, or two independent copies each with a specified sign, take as objects the disagreement edges and individual mismatched flags, retaining the copy index. Their supports are the endpoints or the single anchor. Join objects within periodic maximum distance 12. There are at most $140N$ objects and degree below $10^{11}$, since $2\cdot25^6\cdot2(12+64)<10^{11}$. Call a site defective if its selector differs from the exterior sign or a flag misses its local target. On sites use the graph joining distinct sites within maximum distance four.
+
+\begingroup\separatehead
+\begin{lem}[Conditional tails and filled regions]\label{walls}
+For positive constants $C,\kappa$ independent of size,
+\[
+ \begin{aligned}
+ 1-p_+-p_-&\le e^{-\kappa M_0},\\
+ \Pr(\text{an object component reaches }r\mid\text{specified signs})
+ &\le CN e^{-\kappa r}\quad(1\le r\le M_0).
+ \end{aligned}
+\]
+If all components have size below $r$, the defective sites of the copies together lie in separated filled regions. Each such region comes from one connected object component of size $j<r$, has volume at most $Cj^{d/(d-1)}$ and boundary at most $Cj$. Conditional on either sign, the probability that some single-site selector change can leave its event is at most $CN e^{-\kappa M_0}$.
+\end{lem}
+\endgroup
+\begin{proof}
+The union of walls at or above cutoff is a cut since all smaller walls and the total set are cuts. Remove a fixed such family using the smaller side of the union, breaking ties deterministically. Lemma~\ref{regional} gives an injection and an exponential penalty in its total size $m$. There are at most
+$2^m(6N)^{m/M_0}(10^9)^{2m}$ choices by ordered compositions, roots and depth-first walks on spanning trees in the square adjacency graph. This proves the first estimate.
+
+Within a fixed sign remove prescribed small whole walls by the symmetric difference of their smaller sides \emph{provided its volume is at most $N/2$}. Lemma~\ref{regional} applies to this one cut. Other walls are unchanged and the sign is preserved, even with nested sides. Thus the same penalty holds after conditioning. For fixed selectors and all other flags, one flag has mismatch odds at most $\sqrt2 e^{-A}$ since adding a column changes rank by zero or one. Successive conditioning multiplies this bound for prescribed mismatches. Hence a specified collection of $j$ objects comprising whole walls and individual mismatches costs at most $e^{-(A-1000)j}$ whenever the volume condition holds in each copy.
+
+For a component reaching $r$, grow a connected subcollection by adding \emph{whole walls} and single flags until its size first reaches $r$. Walls are connected in the object graph, so this is possible. Its size $j$ satisfies $r\le j<r+M_0$. The combined smaller sides have volume at most $(10j)^{d/(d-1)}=o(N)$ in each copy. This truncation is essential for keeping the sign fixed. Summing $140N(10^{11})^{2j} e^{-(A-1000)j}$ proves the conditional tail.
+
+Thicken the support of one component by distance four to $S_0$. It is connected in the site graph, has size at most $2\cdot9^d j$ and misses every other thickening by more than a graph step. After its removal the remaining components have total nearest-neighbor boundary at most $2d|S_0|$. By \eqref{iso} those of size at most half have combined volume at most $(20d|S_0|)^{d/(d-1)}=o(N)$. Hence there is a unique larger component. Its complement, called the hull, is connected, has the asserted volume bound and has boundary at most $2d|S_0|$. Any graph step outside $S_0$ expands to a nearest-neighbor path in the radius-four box of its starting point missing the original wall endpoints. So the large exterior misses each smaller side of these walls.
+
+Two such thickenings each lie entirely in one component of the other's complement. If one lies in the other's hull, the latter's large exterior misses the first and is contained in its large exterior, giving nested hulls. If each lies outside the other's hull, each connected hull misses the other thickening and lies in its large exterior. They cannot be adjacent since exits must meet the corresponding thickening on the inside. The maximal hulls are therefore separated and cover all defective sites.
+
+A selector flip changes at most 12 edges, meeting or square-adjacent to at most $K_1=12(1+30)$ old walls. If all old walls are smaller than $M_0/(2K_1)$ then every new wall is small. The union of affected old and new smaller sides and the flipped site has size $o(N)$ by \eqref{iso}. Evaluate the sign formula away from that union. Unchanged walls cancel so the sign persists. The conditional tail proves the last assertion.
+\end{proof}
+
+\begingroup\separatehead
+\begin{prop}[Gibbs weights of the two preparations]\label{rare}
+In both dimensions $p_-=1-o(1)$, and
+\[
+ p_+=
+ \begin{cases}
+ 2^{30-2L^4}(1+o(1)) & (d=6),\\
+ 2^{-2L}(1+o(1)) & (d=3).
+ \end{cases}
+\]
+Both sign projections are sharp at $\eta=5/4$.
+\end{prop}
+\endgroup
+\begin{proof}
+Take $r=\lceil(\log L)^2\rceil$ in Lemma~\ref{walls}. With conditional probability $1-o(1)$ in either sign, every component of defective sites has size at most $v=\lceil(\log L)^4\rceil$. Flip all selectors and exchange-complement the two flags at every index. This preserves the defective set and gives a bijection between the two restricted signs. On the plus side bulk vacancies and plane occupations are supported on defective sites. The adjacency of primal or dual cells sharing a face is covered by the site graph. Since $O(v)<L$, none of these sets carries a class. By \eqref{exchangeid} the old-to-new ratio is exactly $2^{15+15-2L^4}$ or $2^{-2L}$. The two \emph{conditional} probabilities give relative error $o(1)$ in the ratio. Only now use the unconditional large-wall bound to get $p_-\to1$.
+
+For sharpness the projections commute with energy. In a simultaneous eigenbasis the multiplier $b$ can only reduce the gradient of such a projection. Each site Pauli is an involution of the classical bits and check outcomes, with bounded energy change. Outgoing boundary probability conditional on the sign is small by Lemma~\ref{walls}, and incoming weight is at most a constant times outgoing weight by the involution. Summing the normalized Pauli tests gives $g(P)\le CN^2e^{-\kappa M_0}p_P$. This proves the relative tests.
+\end{proof}

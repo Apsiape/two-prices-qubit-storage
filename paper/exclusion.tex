@@ -1,0 +1,103 @@
+\section{Why the defects carry no extra information}\label{exclude}
+A typical syndrome contains many small components. A bound for each one separately is insufficient, since the reader could use a function of the entire pattern. For the periodic binary four-dimensional toric code, Bergamaschi, Gheissari and Liu study rapid mixing within a logical sector from a ground state \cite[Theorem 1.1]{bgl}. Here we control the variance of every such function by the cost of removing one component at a time.
+
+\begin{prop}[Exclusion of other observables]\label{exclusion}
+For the products of boxes and periodic magnets in Section~\ref{products} with optional free padding, let $1\le b\le b_L$ and suppose the event $A_b$ that all components have size less than $b$ has probability at least $1/2$. For every Hermitian contraction $Y$,
+\begin{equation}\label{distance}
+ \inf_{\substack{Z\in\cB_L\\\|Z\|\le\|Y\|}}\gs{Y-Z}^2
+ \le e^{C(b+\log L)}g(Y)+CL^4e^{-20b}.
+\end{equation}
+\end{prop}
+
+\subsection{Removing coherences}
+For a product $U=U_1\cdots U_q$ of elementary one-factor Weyls, let $D_i=U_{i+1}\cdots U_q$ be its right suffixes. Suppose each suffix shifts the syndrome on at most $p$ edges. Since the Hamiltonian counts occupied edges, for every input the energy changes by at most $p$. Each suffix permutes the joint spectral sectors, so
+\[
+ D_i\sigma D_i^*\le e^{30p}\sigma,\qquad
+ \gs{B D_i}^2\le e^{30p}\gs B^2.
+\]
+Expand $[U,Y]$ by the product rule. Left multiplication by a unitary is isometric, and each elementary commutator is bounded by $C u(Y)$ in right norm using the normalized grouped tests. Thus
+\begin{equation}\label{path}
+ \gs{[U,Y]}^2\le C q^2 e^{30p}g(Y).
+\end{equation}
+Always $p\le Cq$. Later we will need a bound for $p$ much smaller than the length of a filling.
+
+Pinch in the joint check values of the boxes and in the individual spin basis of the magnets. Average out each free padding factor. These operations are commuting averages of conjugations by bounded products of Weyls preserving $\sigma$. For checks the average is over powers of the check, for spins over diagonal phases, and for padding over its Weyl basis. Write $Y_0$ for the result. Each average is contractive in right norm. For every averaging unitary $W$,
+$\gs{WYW^*-Y}=\gs{[W,Y]}$ since $W$ preserves $\sigma$. Telescoping the $O(L^4)$ averages, with \eqref{path} for bounded lengths, gives
+\begin{equation}\label{pinch}
+ \gs{Y-Y_0}\le CL^4u(Y),\qquad g(Y_0)\le g(Y).
+\end{equation}
+For the second inequality, conjugating a grouped Weyl test by $W$ multiplies it by a phase. Its commutator norm with $WYW^*$ therefore equals its commutator norm with $Y$. Convexity of the squared norm gives the claim under averaging.
+
+Consequently $Y_0$ is a function of $s$ with values in the fixed matrix and sign algebra in \eqref{fixed}. This statement uses the spin pinching too, since distinct spin configurations can have the same syndrome. Let $|\cdot|_{\rm f}$ denote the $2$-norm for normalized matrix trace averaged over the corrected signs. In these coordinates
+\[
+ \gs{Y_0}^2=\sum_s\Pr(s)|Y_0(s)|_{\rm f}^2,\qquad
+ \max_s\|Y_0(s)\|\le\|Y\|.
+\]
+
+\subsection{Variance under the conditional distribution}
+Given $A_b$, every allowed component bounds individually, including on the periodic magnet. Conversely any collection of these polymers that do not touch within a species is a valid list. Its components are exactly that collection. Thus the conditional law $\mu_b$ is the hard-core gas with activities $z_\lambda=e^{-30|\lambda|}$ for polymers $\lambda$ of size below $b$. A polymer in one species is compatible with every polymer in the others.
+
+We use a continuous-time polymer chain for variance comparison. For a discrete-time polymer chain and path coupling see \cite[proof of Theorem 2]{poly}. Each present polymer dies at rate one. Each absent polymer is proposed at rate $z_\lambda$ and added if compatible. Every state reaches the empty state by deaths. The reverse of a death has precisely the activity rate, giving detailed balance for $\mu_b$. For functions with values in the finite trace Hilbert space we claim
+\begin{equation}\label{variance}
+ \E_{\mu_b}|f-\E_{\mu_b}f|_{\rm f}^2
+ \le 2\sum_s\mu_b(s)\sum_{\lambda\in s}
+       |f(s)-f(s\setminus\{\lambda\})|_{\rm f}^2 .
+\end{equation}
+
+To prove this, give two configurations distance equal to the sum of polymer sizes in their symmetric difference. A shortest path deletes the differences on one side and then inserts the others. For two neighbors differing by $\lambda$, couple the two chains using common birth and death clocks for each polymer. The death of $\lambda$ removes distance $|\lambda|$ at rate one. A birth that creates distance must touch $\lambda$. An edge of $\lambda$ has at most 16 neighbors, and may itself be used. Thus the expected distance added per unit time is bounded by
+\[
+ 17|\lambda|\sum_{l\ge1} l\,512^l e^{-30l}
+ =17|\lambda|\frac{512e^{-30}}{(1-512e^{-30})^2}<|\lambda|/2 .
+\]
+At fixed $L$ the contribution of two or more rings in time $\Delta t$ is $O_L((\Delta t)^2)$. Testing Lipschitz functions on the coupled neighbors, then using shortest paths, proves contraction of their Lipschitz seminorm by a factor at most $1-\Delta t/2+O_L((\Delta t)^2)$. Iteration at fixed $L$ gives $e^{-t/2}$ for the semigroup. Each nonconstant eigenfunction has positive seminorm, so its decay rate is at least $1/2$. Expanding in a reversible eigenbasis gives the scalar variance bound with twice the Dirichlet form. Summing over Hilbert coordinates proves \eqref{variance}, because detailed balance counts the full form using just deaths. For a singleton state space the variance is zero.
+
+\subsection{Filling a component at linear energy cost}\label{sweep}
+We specify the fillings used in the corrected coordinates. An arbitrary filling of a size-$l$ polymer could cost order $l^2$ in the exponent of \eqref{path}. We need an ordering with boundary length of order $l$ at every step, also on suffixes and for inverse moves.
+
+Use the coordinate box of that polymer, lifted on a periodic square. If there is a removed facet, choose its normal direction and collapse towards it until the projection is zero in relative chains. Otherwise collapse one direction at a time to a chosen end until the projection has dimension zero. Fix all choices and orders as functions of the single polymer. For one layer, send every vertex on the far slice inwards by one unit and fix the rest. This sends a transverse edge to its parallel translate on the next slice, and a normal edge between those slices to zero. All other edges stay fixed. This projection $\pi$ preserves the relative subcomplex since it fixes the target facet and respects every other removed direction.
+
+For precision let $P$ on far vertices be the oriented normal edge from the projected vertex to the old one, zero on other vertices. Extend it over each far transverse edge by the oriented square whose boundary is the old edge minus its translate minus $P$ applied to its endpoint difference. On normal and unmoved edges put $P=0$. Then
+\[
+ \partial P+P\partial=1-\pi
+\]
+on edges. For a normal edge the endpoint term supplies exactly that edge, and for transverse edges the normal sides cancel the endpoint term. In a removed facet the same definitions give zero modulo removed cells. Applied to the current relative cycle $z$, this gives $\partial Pz=z-\pi z$. Summing the swept squares over layers therefore fills the original polymer. The argument uses signs over $\F_3$ and also works modulo two.
+
+At layer boundaries the remaining projected cycle has at most $l$ edges, since projection takes each edge to at most one edge. During a layer at most $l$ squares change at most four edges each. Hence the syndrome shift of any prefix of the filling is supported on at most $l+l+4l=6l$ edges, counting the original cycle as well. Subtracting such a shift from the complete shift of size $l$ gives at most $7l$ for every suffix. Reversing order and inverting the moves interchanges these bounds. There are at most $C(l+3)$ layers and $C(l+3)^2$ moves. This controls changes relative to \emph{every} initial syndrome, even when other defects lie along the sweep.
+
+\subsection{Comparison with physical commutators}
+\begin{proof}[Proof of Proposition~\ref{exclusion}]
+For each possible polymer $\lambda$ of size $l<b$, let $U_\lambda$ be its inverse filling as an ordered product. On any column with $s\in A_b$ and $\lambda\in s$ this implements deletion. Indeed the other component fillings cancel in the change of coordinates. For the box only a Weyl phase remains, and for the magnet the corrected sign is unchanged. Thus the squared right norm of the commutator restricted to these columns is
+\[
+ \sum_{\substack{s\in A_b\\\lambda\in s}}\Pr(s)
+ \big|Y_0(s)-Y_0(s\setminus\{\lambda\})\big|_{\rm f}^2
+ \le\gs{[U_\lambda,Y_0]}^2
+ \le e^{Cb}g(Y_0).
+\]
+The initial columns are orthogonal in the Gibbs sum. Dropping the restriction after taking squared norms gives the inequality, and the last bound is \eqref{path} with $p\le7l$. There are at most $CL^4\sum_{1\le l<b}512^l$ candidates. Sum over them, divide by $\Pr(A_b)\ge1/2$, and apply \eqref{variance} to $Y_0$.
+
+Set $Z=\E_{\mu_b}Y_0$ on every list in corrected coordinates, including omitted lists. Then $Z\in\cB_L$ and $\|Z\|\le\|Y\|$. On $A_b^c$ the squared error of $Y_0$ is at most four per column. Combining \eqref{tail}, \eqref{pinch} and the conditional variance bound gives \eqref{distance}.
+\end{proof}
+
+\begin{samepage}
+\subsection{Exact scores and the endpoint}
+\begin{cor}[Boxes and periodic magnets]\label{boxes}
+For fixed $m,j\ge0$ in Section~\ref{samples} and $0<\eta\le1$, the full trace algebra is \eqref{fixed} and
+\begin{equation}\label{scores}
+ r=3^{-m},\quad a_*=3^{-m}2^{-j},\qquad
+ F_\eta=\begin{cases}
+ 1-3/(4\cdot3^m),&j=0,\\
+ 1-1/(2\cdot3^m),&j\ge1 .
+ \end{cases}
+\end{equation}
+These scores are also the ordinary limits at $t=e^{L/1000}$, both for $F_L^*(t)$ and for the optimum of the minimum score through $t$ using one pair of channels. For $\eta>1$ the algebra is scalar and $F_\eta=1/4$.
+\end{cor}
+\end{samepage}
+\begin{proof}
+At $b=\lfloor\log L\rfloor$ the right side of \eqref{distance} tends to zero on every cheap Hermitian contraction sequence at any positive power. Rescale and take linear combinations to cover the span. The conditioning probability tends to one by \eqref{tail}. A uniformly bounded sequence in \eqref{fixed} has an ultralimit in that fixed finite-dimensional algebra. For $0<\eta\le1$ its constant representatives are cheap by \eqref{survive}. This proves equality of the algebras, including their traces, and \eqref{scores} follows from Theorem~\ref{law}.
+
+At the stated endpoint take the optimizing matrices of Proposition~\ref{opt} directly in $\cB_L$. Their physical marginals are exact by \eqref{fixed}. Here $d_G=0$, so \eqref{interval}, \eqref{reverse} and \eqref{survive} give vanishing disturbance throughout the interval since $e^{L/1000}L^8 e^{-20b_L}\to0$. For $\eta<1$ this interval eventually contains $[0,e^{cL^\eta}]$ for every fixed $c>0$. Conversely Proposition~\ref{upper} applies with $\eta=1$ and $c=1/1000$. It bounds the endpoint score for every free ultrafilter, hence the ordinary upper limit by choosing an ultrafilter on any putative violating subsequence. The minimum on the interval is at most the endpoint score.
+
+For $\eta>1$ consider a logical clock membrane on a box. Take the product of the two relative path cycles at fixed absolute vertices, and for the conjugate logical shift take the complementary plane in the reversed dual. In primal coordinates both use faces parallel to axes 1 and 2. Fix the last two indices for the clock and the first two for the shift. Closedness in the respective complexes preserves the syndrome. They share one qutrit, so the two Weyls have a primitive cube root as commutation phase. On a three-dimensional sector they generate the whole matrix algebra, since one permutes the three distinct eigenspaces of the other cyclically. Sweep each plane row by row. A prefix is a rectangle of complete rows and at most one partial row. Its boundary has at most $4L+2(L+1)$ edges before removing facets, since interior edges cancel. The complete membrane has zero boundary, so the complementary suffix has exactly the opposite boundary. The same count works for the periodic square of dual faces implementing a global spin flip, since identifying seam edges can only reduce the support.
+
+For every such full unitary $U$, \eqref{path} gives $\gs{[U,Y]}^2\le L^{C}e^{CL}g(Y)=o(1)$. Since $U$ preserves $\sigma$, replacing $Y$ by its approximation in \eqref{distance} costs at most twice the right norm error in this commutator. In corrected coordinates a logical Weyl acts up to phase by the same generator in every sector, and each magnet flip exchanges its two signs. The phases cancel in conjugation. Thus every limit point of the approximants commutes with both Weyls on each factor and is invariant under each sign flip. Inside \eqref{fixed} this forces a common scalar. Along $\cU$ compactness selects one such limit.
+\end{proof}

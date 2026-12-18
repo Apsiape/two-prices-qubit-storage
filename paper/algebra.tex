@@ -1,0 +1,77 @@
+\section{The contact and the trace algebra}\label{algebra}
+We use ordinary trace $\tr$ and Hilbert--Schmidt norm $\|\cdot\|_2$. Define two equilibrium norms and measure the commutator with $G$ by
+\[
+ \gs Y=\hs{YG},\qquad
+ \kms Y=\hs{\sigma^{1/4}Y\sigma^{1/4}},\qquad
+ d_G(Y)=\hs{[G,Y]}.
+\]
+We call the first the \emph{right norm} since $G$ acts on the right. The second comes from the Kubo--Martin--Schwinger (KMS) inner product $\langle X,Y\rangle_K=\tr(GX^*GY)$. For a reference of dimension $n$ use $\zeta=I_n/n\otimes\sigma$ as weight throughout, including in $g$ and in $d_G$ with $G$ replaced by $\sqrt\zeta$. We mark the weight when needed. Constants $C$ may change from line to line. They depend only on fixed microscopic bounds, contact parameters, reference dimensions and indicated norm bounds, and are uniform in $L$. Logarithms are natural.
+
+\subsection{Complete linewidth contact}
+Call each site basis element $A=F_{xj}$ a \emph{letter}. Write $A(t)=e^{\ii tH}Ae^{-\ii tH}$, $\ad_H=[H,\cdot]$. Use
+\[
+ J_{A,z}=e^{-a\ad_H^2-\beta\ad_H/4}A(z),\quad
+ Q=\sum_{A,z}J_{A,z}^*J_{A,z},\quad
+ B=\frac{\ii}{2}\tanh(\beta\ad_H/4)Q.
+\]
+The sum includes uniform probability $dz/2$ on $[-1,1]$ and all sites without volume normalization. With $J=J_{A,z}$ inside that sum, set
+\[
+ \cS(Y)=\ii[B,Y]+\sum_{A,z}\big(J^*YJ-\tfrac12\{J^*J,Y\}\big),
+ \qquad \cL=\cS+s\,\ii[H,\cdot].
+\]
+Thus $T_t$ is dual to $e^{t\cL}$. By \cite[Lemma 3.1]{plane}, $\cS$ is KMS symmetric and Gibbs stationary. The drift is KMS skew and also preserves the Gibbs state. The form of the symmetric part is
+\begin{equation}\label{form}
+ \begin{split}
+ \cD(X)&=-\langle X,\cS(X)\rangle_K\\
+ &=\sum_A\int_{-1}^1\frac{dz}{2}\int_{\R}
+ \kms{[e^{-a\ad_H^2} A(t+z),X]}^2
+ \frac{dt}{\beta\cosh(2\pi t/\beta)} .
+ \end{split}
+\end{equation}
+Indeed conjugation of a jump by $\sigma^{-1/4}$ on the left and $\sigma^{1/4}$ on the right cancels the linear tilt in its exponent. The kernel in $t$ has mass $1/2$. The correction agrees with \cite[(2.33)]{dll} since the logarithm of the modular operator is $-\beta\ad_H$. For the frequency filters of \cite[\S\S I--II]{ckg} see the commutator estimates of Chen and Rouz\'e \cite[Lemmas X.2--X.4]{cr} and the one-dimensional Pauli comparison \cite[Theorem VI.1]{bc}. A unitary change of the site basis leaves \eqref{gradient} unchanged, which will allow the use of complex Weyl bases.
+
+\subsection{Why the limiting state is a trace}
+Let $m_0,I_0,J_0\ge1$ bound the sites per term, incidence and term norm in $\beta H$, respectively. Write
+\begin{equation}\label{rates}
+ s_0=(4m_0I_0J_0)^{-1},\qquad
+ \alpha=\frac{2s_0}{1+2s_0},\qquad
+ \xi=\alpha\,\frac{4s_0}{1+4s_0}.
+\end{equation}
+The dimension-independent centrality estimate \cite[Lemma 4.1]{plane} gives
+\begin{equation}\label{central}
+ d_G(X)\le CN u(X)^\alpha\qquad (X=X^*,\ \|X\|\le1).
+\end{equation}
+The same estimate up to fixed constants holds at fixed reference size, by expansion in a Hermitian basis. Powers of $N$ can be absorbed by any fixed loss in a positive exponential rate since $\log N=o(h)$.
+
+\begin{prop}[Trace representation]\label{representation}
+The complex span $\cA$ of cheap Hermitian sequences is a unital star algebra. The functional $\tau(X)=\limu\tr(\sigma X)$ gives a faithful normal tracial state on the von Neumann closure $M$ after quotient and left representation.
+\end{prop}
+\begin{proof}
+Both $X$ and $X^*$ in this span have exponentially small gradient and $d_G$. For multiplication the right factor is the issue. Moving it past $G$ gives
+\begin{equation}\label{product}
+ \hs{[F,X]YG}\le \|Y\|\hs{[F,X]G}+2\|F\|\|X\|d_G(Y).
+\end{equation}
+The other term $X[F,Y]G$ is immediate. Taking the Euclidean sum over letters costs $O(\sqrt N)$ on the error. Apply the argument to $Y^*X^*$ too, so the real and imaginary parts of $XY$ are cheap. A sequence meeting the bounds only on a set in $\cU$ can be set to zero elsewhere without changing its limiting moments.
+
+Since $\|[\sigma,X]\|_1\le2d_G(X)$, cyclicity holds in the limit. The trace seminorm squared is $\limu\gs X^2$. Its null space is a two-sided star ideal by traciality and the uniform operator bounds. Both left and right multiplication now act boundedly on the Hilbert completion. In the weak closure of the left action the vector functional at the unit is normal and tracial, the latter by separate weak continuity of multiplication. Right multiplication commutes with this closure and its orbit of the unit is dense. Thus any operator in the closure killing the unit is zero, proving faithfulness.
+\end{proof}
+
+\subsection{Two positive matrices}
+Fix input and output dimensions $n,k$. Use $D$ for the write matrix. If $\rho=(\id\otimes E)(\Phi_n)$ is the normalized Choi state of a thermal write, then
+\begin{equation}\label{choi}
+ \begin{gathered}
+ \rho=(I_n\otimes G)D(I_n\otimes G),\quad D\ge0,\quad \tr_nD=I,\\
+ (\id\otimes\varphi)D=I_n/n,\qquad \varphi(Y)=\tr(\sigma Y).
+ \end{gathered}
+\end{equation}
+Here $\tr_n$ traces out the displayed matrix index. The two identities impose the material and reference marginals, respectively. Conversely decompose $\rho$ into vector outer products and reshape each vector, multiplied by $\sqrt n$, into a Kraus matrix with $n$ columns. The reference marginal gives completeness. For the unital adjoint $V$ of a reader the unnormalized matrix $J=[V(E_{ij})]_{i,j\le k}$ satisfies $J\ge0$, $\tr_k J=I$. The same factorization gives the converse. Any such positive block matrix of size $l$ with identity partial trace is bounded by $lI$. Indeed averaging diagonal root-of-unity conjugations retains $1/l$ of the original positive matrix and leaves diagonal blocks bounded by $I$.
+
+In the trace algebra take $D\in M_n(M)$ and $J\in M_k(M)$. With $t_l=\tr_l\otimes\tau$ denoting the scalar trace, the static problem uses
+\begin{equation}\label{static}
+ \begin{gathered}
+ D,J\ge0,\quad \tr_nD=\tr_kJ=I,\qquad(\id\otimes\tau)D=I_n/n,\\
+ \omega(P\otimes Q)=t_n\!\left(D(P\otimes V(Q))\right),
+ \qquad V(E_{ij})=J_{ij}.
+ \end{gathered}
+\end{equation}
+Positivity of $J$ makes $V$ completely positive, as seen by factoring $J$ as a square and expanding the entries. Thus $\omega$ is a state. For $k=n$ the Bell overlap is $t_n(DJ)/n$. The two matrix units in each term of $\Phi_n$ have the same indices, giving the products $D_{ji}J_{ij}$ in the trace. In particular $J$ enters without a partial transpose.

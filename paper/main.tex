@@ -1,0 +1,103 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={Two prices govern qubit storage as budgets grow. Thermal and prepared writes under complete linewidth contact},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lem}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+% Use a separate heading when only a word or syllable would precede a display.
+\makeatletter
+\newcommand{\separatehead}{\def\th@plain{\itshape\thm@headsep=0pt\def\thmheadnl{\newline}}}
+\makeatother
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\limu}{\lim_{\mathcal U}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hs}[1]{\lVert#1\rVert_2}
+\newcommand{\kms}[1]{\lVert#1\rVert_K}
+\newcommand{\gs}[1]{\lVert#1\rVert_\sigma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\scaleh}{L^\eta}
+\definecolor{sea}{HTML}{086861}
+\definecolor{rust}{HTML}{AD411C}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\binoppenalty=9500
+\relpenalty=9500
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1.5em}
+\title{\vspace{-2.5em}Two prices govern qubit storage as budgets grow\\[.3em]\small Thermal and prepared writes under complete linewidth contact}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How well can a material store a qubit for a given preparation budget? A passive (self-correcting) quantum memory would protect a qubit just by staying cold, as a magnet protects a classical bit. Such memories exist in three dimensions. We store half a Bell pair. Under complete linewidth contact, the Gibbs states determine the best late overlap with the original pair. A thermal write sends the maximally mixed input to equilibrium. Its score depends on how much of the algebra of slow observables can be paired into qubits and how the remaining weights balance. Other writes cost the relative entropy of their mean state against equilibrium. Bounded budgets give a trace optimization. As budgets grow without bound, two prices suffice. One buys a distinguishable alternative and the other buys a qubit. When the branch probabilities depend on the input, opposite biases of the untouched half can beat an independent coin toss. In six dimensions the thermal score can tend to one quarter while a vanishing cost per site buys near-perfect storage.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work. The authors take responsibility for every claim \mbox{(see \hyperref[method]{How this work was done}).}
+\par\phantomsection\label{archive}Archive and programs: doi:10.5281/zenodo.25311716. Theorem A was first deposited there on 16~December 2026; Theorems B--C on 17~December~2026.
+\end{center}
+\noindent{\small\textit{Keywords}\quad quantum memory, preparation cost, Bell fidelity, Gibbs states, operator algebras\par
+\noindent\textit{2020 MSC}\quad 81P45, 81P73, 81S22, 46L10, 82C10\par}
+\medskip
+{\small
+\noindent\textbf{Scope.} We study tori of side $L$ in any fixed dimension at positive temperature, with bounded local interactions, even noncommuting ones. Complete linewidth contact uses a full orthonormal operator basis at each site, fixed Gaussian linewidth and Hamiltonian drift. Only the sample reaches the reader. For $\eta>0$ optimize at $\exp(cL^\eta)$, take a fixed free ultrafilter limit in $L$, then the supremum over $c>0$. This gives no decay curve or algorithm for the algebra or prices. Other baths can differ (Section~\ref{discussion}).\par\medskip
+\noindent\textbf{Square tori.} Bravyi and Terhal (2008) showed that local two-dimensional stabilizer codes of bounded incidence have no growing energy barrier and left the question open for two-dimensional subsystem codes \cite[Theorem 2 and abstract]{bt}. For this contact \cite[Theorem D]{plane} bounds every write and reader on square tori by $1/2+o(1)$ beyond polynomial time, for every bounded local Hamiltonian, even with noncommuting terms. Here every conditional algebra on square tori is abelian, so preparation buys only classical alternatives there (Corollary~\ref{squarepaid}, Theorem~\ref{prices}).\par\medskip
+\noindent\textbf{Answer to an open question.} For writes that can change the mean, \cite[Preparation and contact]{oldlaw} asks \textquotedblleft What replaces the trace problem then?\textquotedblright\ For growing budgets the prices are infima of negative log Gibbs weight in budget units over sectors with nonscalar and nonabelian conditional algebras, respectively. A sector assigns acceptance probabilities to a fixed number of orthogonal projections passing a static test. Acceptance probabilities may tend to zero, which matters for the price of an alternative. When the budget binds and buys a qubit only part of the time, a positive price for an alternative favors opposite reference biases. The code bias vanishes when that price is zero or the code is always used (Theorem~\ref{prices}).\par\medskip
+\noindent\textbf{Unification.} Duivenvoorden, Breuckmann and Terhal analyze a decoder \cite{dbt} and Alicki, Fannes and Horodecki bound a mixing gap \cite[Theorem 2]{afh}. For this contact the Gibbs states give the entire budget--score curve from the thermal law (Theorem~\ref{law}) to the price of perfect storage.\par\medskip
+\noindent\textbf{Equilibrium and preparation.} Hong, Guo and Lucas study memory without a positive-temperature transition in certain constant-rate low-density parity-check codes \cite[abstract]{hgl}. Hastings, Watson and Melko discuss superheating \cite[abstract]{hwm}. Here Ising order coexists with a scalar thermal algebra at $\eta=5/4$. The plane signs lose their signal while a prepared qubit survives (Theorem~\ref{hidden}).\par}
+\par\medskip
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.11em plus 1pt}}
+\renewcommand{\numberline}[1]{\makebox[1.85em][l]{#1}}%
+\tableofcontents}
+\input{introduction}
+\input{algebra}
+\input{extraction}
+\input{realization}
+\input{balance}
+\input{samples}
+\input{exclusion}
+\input{motion}
+\input{applications}
+\input{sectors}
+\input{cuts}
+\input{prices}
+\input{bounded}
+\input{tables}
+\input{storage}
+\input{exchange}
+\input{discussion}
+\clearpage
+\appendix
+\input{endpoint}
+{\small\input{checks}}
+\clearpage
+\input{references}
+\end{document}

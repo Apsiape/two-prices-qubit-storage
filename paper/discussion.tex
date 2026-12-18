@@ -1,0 +1,21 @@
+\section{What the formula leaves open}\label{discussion}
+For a qutrit, a balanced sign helps only on the unpaired level. On square tori only classical information survives at this scale (Corollary~\ref{squarepaid}). The thermal score falls below one half only if an atom weighs more than half.
+
+\paragraph{Computing the invariants.}
+Can one compute the algebra and prices from local interactions? For periodic Pauli penalties allowing frustration in four dimensions, superpolynomial storage under the complete scalar Davies--Metropolis bath is undecidable for the size tests of \cite[Theorem G]{pauli}. Does this extend to our contact or either price?
+
+\paragraph{The six-dimensional gap.}
+The known code costs $(2L^4-30)\log2+o(1)$. At fixed positive $c$, $o(L^{5/4})$ buys no fixed gain (Corollary~\ref{costs}). The least costs of a distinguishable alternative and a qubit remain open. We allow global conditional sampling and charge only for the mean.
+
+\paragraph{Are projections enough?}
+Record for each sharp sector whether its probability vanishes. Then \eqref{sharpprices} and \eqref{price} suffice, since $M$ is nonscalar exactly when some nonscalar entry has nonvanishing probability (Section~\ref{growing}). In our three-dimensional example at $B_L=L^{9/8}$, the proof of Corollary~\ref{costs} applies since $9/8<7/6$. All finite-price sharp entries reduce to $(0,\C)$, yet choosing between the signs sends a bit at cost $o(B_L)$. Does the full unmarked set of sharp entries, including infinite prices, determine the score?
+
+\paragraph{Decay curves.}
+Can one $c>0$ attain the supremum in \eqref{experiment}? Rates can depend on accuracy. A common rate on a fixed finite-dimensional algebra gives $e^{L/1000}$ in Corollary~\ref{boxes}. Any coefficient works for scalar $M$. Corollary~\ref{three} uses a rate from the register estimate. The full curve $F_L^*(t)$ needs finer information.
+
+\paragraph{Preparation and contact.}
+Which other baths admit \eqref{boundedlaw} for bounded budgets and \eqref{price} for growing ones? At zero budget \eqref{boundedlaw} recovers Theorem~\ref{law}. The floor \eqref{floor} controls thermal extraction. Realization also needs an upper bound on the spread of site tests. Adding $Y\mapsto\varphi(Y)I-Y$ to $\cS$ retains the floor but resets the sample at rate one. The reset commutes with the sampler, leaving only $e^{-t}$ of the signal. Even the magnet then scores $1/4$ in the limit.
+
+\section*{How this work was done}
+\phantomsection\label{method}\addcontentsline{toc}{section}{How this work was done}
+We use dissipation estimates, approximation in a finite trace algebra, matrix optimization and two spectral cuts. The examples use reversible comparisons, cubical homology and two-copy exchanges. The square, crystal and perturbed plaquette results use cited theorems. The exact three-dimensional score and the six-dimensional necessary cost use the growing-budget converse. Independent computations test the finite rules, ranks, channels and optimizations. Proofs give the asymptotic results.

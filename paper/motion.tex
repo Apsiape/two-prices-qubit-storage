@@ -1,0 +1,40 @@
+\section{A qutrit with moving defects}\label{motion}
+The box can have coherent transport on the checks that protect its logical qutrit. We compare Gibbs weights before describing the motion, since comparison of gradients alone would not identify the new trace quotient.
+
+\begin{prop}[Small total perturbations of the box]\label{stable}
+Let $0<\eta\le1$. For $m\ge1$ boxes with Hamiltonian $H_0$, add any interaction $V=\sum_S V_S$ with the same uniform local bounds and
+\[
+ v=\sum_S\|\beta V_S\|=o(L^\eta).
+\]
+The new trace algebra is $M_{3^m}(\C)$ with normalized trace. An independent unchanged periodic magnet gives two equally weighted copies. In particular one box scores $3/4$ alone and $5/6$ with that magnet.
+\end{prop}
+\begin{proof}
+Let indices 0 and 1 denote the two Gibbs states. Use \eqref{change} in both directions with common enlarged constants. Applying it to each commutator of a bounded $Y$ and using scalar H\"older in the site sum gives
+\[
+ g_i(Y)\le C N^{1-\alpha}e^{2Cv}g_j(Y)^\alpha\qquad (i\ne j).
+\]
+Thus cheap representatives coincide at this power. In particular the entire constant logical algebra survives. But the factor $e^{Cv}$ could overwhelm a small norm error in the old state.
+
+For a new cheap Hermitian contraction we have $g_0(Y)\le Ce^{-\gamma' h}$ for some $\gamma'>0$. Set $b=\lfloor\sqrt{h(v+\log L)}\rfloor$. Then $v+\log L=o(b)$ and $b=o(h)$, so $b\le b_L$ eventually. In the old state \eqref{distance} supplies bounded $Z\in\cB_L$ with
+\[
+ \|Y-Z\|_{\sigma_0}^2\le e^{-\gamma'h+o(h)}+e^{-20b+O(\log L)}.
+\]
+Raising this to $\alpha$ and multiplying by $Ce^{2Cv}$ still gives $o(1)$. By \eqref{change} the error vanishes in the new state. Compactness therefore exhausts the trace algebra by the old logical matrices. On a unital full matrix algebra the limiting state is normalized trace by traciality, hence faithful there. With the independent magnet apply the comparison to the product and use exact spin inversion symmetry to fix the two weights.
+\end{proof}
+
+\subsection{Transport on the original checks}
+Local perturbations using perfect transfer to move toric-code excitations occur in Kay \cite[p.~2]{kay} and Pastawski et al.\ \cite[(31)--(32)]{past}. Here the transported pattern consists of four violations in one box. Choose $R$ parallel interior faces $f_i$ in directions 1 and 2, spaced four units apart along direction 3 with disjoint edge boundaries. Write $W_i$ for the clock error on $f_i$, $P_i^0$ for the projection onto trivial values of its four incident $X$ checks and $P_i^+=W_iP_i^0W_i^*$. Put
+\[
+ a_i^\dagger=W_iP_i^0,\qquad a_i=P_i^0 W_i^*,\qquad
+ V=\sum_{i=1}^{R-1}\frac{\lambda\sqrt{i(R-i)}}{R}
+ (a_{i+1}^\dagger a_i+a_i^\dagger a_{i+1}),\quad 0<\lambda\le1 .
+\]
+The two partial isometries transfer between the indicated patterns and vanish on other inputs. Operators at distinct indices commute, since each clock affects only its own check list. Exactly four violations are created on the domain of $a_i^\dagger$, so $[H_0,a_i^\dagger]=4a_i^\dagger$. Thus $[H_0,V]=0$. Neighboring hopping terms fail to commute as is seen on one defect. Each term has bounded range, norm and incidence, and $v\le C\lambda R$.
+
+For a zero-sector unit vector $\psi$, the orthonormal vectors $W_i\psi$ span an invariant space for $H=H_0+V$. There $H$ is $4I$ plus the path matrix with the indicated off-diagonals. This is the perfect transfer chain of Christandl, Datta, Ekert and Landahl \cite[Fig.~1 and (12)--(13)]{transfer} with rescaled strength. Indeed on the symmetric subspace of $R-1$ two-level factors the operator $(\lambda/R)\sum_j X_j$ has exactly these entries between consecutive normalized weight vectors. Counting flips from weight $k$ to $k+1$ gives the factor $\sqrt{(k+1)(R-1-k)}$. These factors are only a representation of the path matrix. At $t_*=\pi R/(2\lambda)$ all flip, so $W_1\psi$ evolves to $W_R\psi$ up to phase, while $\psi$ is fixed. Testing on $\psi$ gives
+\[
+ \big\|[e^{\ii t_*H}P_R^+e^{-\ii t_*H},W_1]\big\|\ge1.
+\]
+A bounded-range commuting decomposition would confine a local operator for all times to the union of incident supports. A bounded-depth local change of basis enlarges that union by only a bounded distance. Neither can give this commutator when the endpoints separate.
+
+Take $R\to\infty$ fitting the line with diverging endpoint distance and $\lambda R=o(L^\eta)$. Proposition~\ref{stable} proves the claimed score. For example $R=\lfloor L/8\rfloor$, $\lambda=1/R$ gives transport over a fixed fraction of the side. Alternatively $R=\lfloor(\log L)^2\rfloor$, $\lambda=1$ keeps order-one interior couplings. Both examples work simultaneously at every $0<\eta\le1$.

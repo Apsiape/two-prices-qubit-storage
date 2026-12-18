@@ -1,0 +1,174 @@
+\section{What one sample can return}\label{intro}
+A passive quantum memory would protect a qubit just by staying cold, as a magnet protects a classical bit. In three dimensions the model of Balasubramanian, Davydova and Lin \cite[abstract]{bdl} and the crystal of \cite[Theorem B]{crystal} provide such memories. On square tori under complete linewidth contact, the score of every write and reader is at most $1/2+o(1)$ beyond polynomial time \cite[Theorem D]{plane}, while the periodic square magnet still keeps a classical bit (Table~\ref{landscape}). Here we ask what a preparation budget buys. A reader who finds the sample in its usual state might seem to have learnt nothing. But the choice to leave it that way can depend on the input. This observation changes the answer to a budget question even when the sample offers just one place to store a qubit.
+
+\paragraph{When the budget covers half the code cost.}\label{example}
+Suppose the material has a rare arrangement, the code, that stores one qubit perfectly. Using it every time costs twice our budget. An ordinary sample costs nothing and by itself carries no signal. The reader can tell the two arrangements apart. Write half of a Bell pair and call the untouched half the \emph{reference}. A fair coin independent of the input gives perfect transmission half the time and a constant output otherwise. The average Bell overlap is
+\[
+ \tfrac12\cdot 1+\tfrac12\cdot\tfrac14=\tfrac58 .
+\]
+Only the \emph{average} reference state must stay maximally mixed. Let $x$ be the probability of using the code on maximally mixed input, and $z=1-x$. On the code branch let the reference favor $|0\rangle$ over $|1\rangle$. The \emph{tilt} $\chi$ is the difference between their unnormalized populations. Use the unnormalized joint vector
+\[
+ \sqrt{(x+\chi)/2}\,|00\rangle+\sqrt{(x-\chi)/2}\,|11\rangle .
+\]
+The opposite tilt on the ordinary branch gives reference populations $(z-\chi)/2,(z+\chi)/2$. For \mbox{$0\le \chi\le\min(x,z)$} the sum has reference $I/2$, so the two branches define a channel.
+
+The reader decodes the code branch and returns the favored state $|1\rangle$ on the ordinary branch. The score, with the code contribution first, is
+\begin{equation*}\tag{T}\label{tilt}
+ \frac{x+\sqrt{x^2-\chi^2}}2+\frac{z+\chi}4 .
+\end{equation*}
+For a small tilt $\chi$, the loss on the code is quadratic but the gain on the ordinary sample is linear. At $x=1/2$ the best tilt is $1/(2\sqrt5)$ and the score is $(3+\sqrt5)/8$. For growing budgets this is the exact optimum when both prices in Section~\ref{prepared} equal $2$ (Theorem~\ref{prices}). In that abstract profile the cheapest distinguishable alternative and the cheapest qubit each cost twice the budget. For the six-dimensional Hamiltonian the same strategy gives a \emph{lower bound}. Its least prices are unknown.
+
+\input{figure}
+
+\paragraph{The same balance at equilibrium.}
+In a protected three-level system with maximally mixed mean, pair two levels for perfect transmission. Their mass is $2/3$ and their reference is unbiased. The last level must then have unbiased reference too. It scores $1/4$, giving $3/4$ overall. An independent balanced sign lets the reference on that level point up for one sign and down for the other. The reader uses the sign to score $1/2$ there, giving $5/6$ overall. Could coherent use of all three levels do better? Section~\ref{balance} answers this by bounding the price of any bias in one matrix block.
+
+\subsection{Experiment and statement}
+Take the tori $(\mathbb Z/L\mathbb Z)^d$ of a fixed dimension $d\ge1$, with $N=L^d$ sites. The site dimensions, interaction range, term norms and number of terms incident on a site have uniform finite bounds. The Hamiltonian $H$ is a sum of these Hermitian terms. They may depend on size and need not commute. Fix $0<\beta<\infty$ and write
+\[
+ \sigma=e^{-\beta H}/\tr(e^{-\beta H}),\qquad G=\sqrt{\sigma},\qquad h=L^\eta,\quad \eta>0.
+\]
+Suppress $L$ on material operators. We use the complete linewidth contact of \cite[\S3]{plane} (Section~\ref{algebra}) with fixed parameter $a>0$ and drift $s\,\ii[H,\cdot]$ on observables for fixed $s\in\R$.
+
+Write $T_t$ for the state channel. For matrix units $E_{ij}$ put $\Phi_n=n^{-1}\sum_{i,j} E_{ij}\otimes E_{ij}$, the normalized Bell projector. Set
+\begin{equation}\label{experiment}
+ F_L^*(t)=\sup_{E,R}\tr\!\left[\Phi_2(\id\otimes R T_t E)(\Phi_2)\right],
+ \qquad F_\eta=\sup_{c>0}\limu F_L^*(e^{ch}).
+\end{equation}
+The channels $E$ and $R$ write to and read from the full sample, with $E(I_2/2)=\sigma$. Storage is passive. The channels in $F_L^*$ may depend on the reading time. The reader receives only the sample, with no shared record. An input-independent output scores $1/4$. A separable output scores at most $1/2$, by testing pure products and using convexity.
+
+For a prepared write replace the thermal constraint by
+\[
+ D(E(I_2/2)\Vert\sigma)\le B_L,\qquad
+ F_\eta(B)=\sup_{c>0}\limu F_L^*(e^{ch};B_L).
+\]
+Here $D(\rho\Vert\sigma)=\tr\rho(\log\rho-\log\sigma)$ is in nats. It charges the excess free energy of the mean in thermal units. It does not charge for making the device or implementing the channels. At $B_L=0$ this is exactly \eqref{experiment}. Throughout, $F_\eta$ and $F_L^*(t)$ without a budget denote thermal writes, including in all applications of Theorem~\ref{law}.
+
+Fix a free ultrafilter $\cU$ on the positive integers. For a bounded scalar sequence its limit along $\cU$ is approached on a set in $\cU$ to each prescribed tolerance. All moments and scores thus use the same choice of sizes. Ordinary limits are unchanged.
+
+At each site use a full Hermitian basis $(F_{xj})_j$ orthonormal for ordinary trace. With $\|\cdot\|_2$ the Hilbert--Schmidt norm, define the \emph{thermal gradient} $u$ by
+\begin{equation}\label{gradient}
+ u(Y)^2=g(Y)=\sum_{x,j}\hs{[F_{xj},Y]G}^2 .
+\end{equation}
+Call a uniformly bounded Hermitian sequence $Y$ \emph{cheap} if $u(Y)\le Ce^{-\gamma h}$ for some $\gamma>0$. Take the complex span of these sequences, quotient by the null space of the limiting squared norm $\limu\hs{YG}^2$, then take the weak closure of left multiplication on the trace Hilbert space. This gives the algebra $M$ with trace $\tau$ (Section~\ref{algebra}).
+
+In the finite von Neumann algebra decomposition write $M_b(Z_b)$ for the homogeneous type $\mathrm I_b$ summand over its abelian center, with unit of trace $w_b$ (zero for an absent summand). Set
+\begin{equation}\label{weights}
+ r=\sum_{b\ {\rm odd}}\frac{w_b}{b},\qquad
+ a_*=\sup\left\{\frac{\tau(z)}b:\ b\ {\rm odd},\ z\text{ an atom of }Z_b\right\}.
+\end{equation}
+An atom is a minimal nonzero central projection. The empty supremum is zero. A positive supremum is attained by summability. Diffuse centers contribute to $r$ in odd sizes, and the type II part contributes to neither number.
+
+\begin{mainthm}[Optimal Bell score under complete linewidth contact]\label{law}
+For the experiment \eqref{experiment} and the trace algebra of \eqref{gradient}, at every fixed $\eta>0$ and for each fixed $\cU$,
+\begin{equation}\label{answer}
+ \boxed{\displaystyle F_\eta=1-\frac r2-\frac{(2a_*-r)_+}{4}},\qquad x_+=\max(x,0).
+\end{equation}
+For every $\eps>0$ there are $c>0$ and one pair of admissible channels per size whose minimum score on $[0,e^{ch}]$ has ultralimit at least $F_\eta-\eps$. Under the one-sided floor of Section~\ref{extract} the right side of \eqref{answer} remains an upper bound.
+\end{mainthm}
+
+The trace fraction that can be paired is $1-r$. In an odd matrix block this leaves one coordinate. In type II one can halve the unit into equivalent pieces. The term $(2a_*-r)_+$ measures the excess of one residual weight over all the others combined. For instance $M_2(\C)\oplus\C$ with weights $1/4,3/4$ has paired fraction $1/4$ and score $7/16$. Dividing the scalar weight equally between two labels leaves that fraction unchanged and raises the score to $5/8$.
+
+\subsection{When the mean may change}\label{prepared}
+A scalar algebra means that even the best thermal write has only the score of a constant output. The same material can still store the entire qubit.
+
+\begin{mainthm}[A prepared qubit with scalar thermal algebra]\label{hidden}
+For $a=s=\beta=1$ the finite rule table in Section~\ref{tables} defines a translation-invariant commuting Hamiltonian on six-dimensional tori with $35$ qubits per site and $M=\C$ at $\eta=5/4$. For every fixed $c>0$,
+\[
+ F_L^*(e^{cL^{5/4}})\longrightarrow\tfrac14,\qquad
+ \inf_{0\le t\le e^{cL^{5/4}}} F(E_L,R_L,t)\longrightarrow 1 ,
+\]
+where $F(E,R,t)$ is the overlap in \eqref{experiment} before optimization. One prepared write and reader per size work for all these intervals and
+\[
+ D(E_L(I/2)\Vert\sigma)=(2L^4-30)\log 2+o(1)=o(N).
+\]
+Both limits are ordinary limits over integer sides.
+\end{mainthm}
+
+The typical arrangement has $L^4$ planes with Ising order, but their signs can relax before readout. The rare arrangement contains a code. In the Gibbs expansion the bulk weights balance exactly. Counting ways to wind around the torus makes one arrangement rare, while a boundary penalty prevents rapid invasion by the other.
+
+\paragraph{Which equilibrium data to keep.}
+A sector $S$ is a sample effect of Gibbs probability $p_S=\tr\sigma S$ passing the tests in Section~\ref{sectors}. Its algebra $M_S$ records which observables are cheap after conditioning. Define its cost in budget units and the two prices by
+\[
+ \kappa_S=\limu\frac{-\log p_S}{B_L},\qquad
+ \ell=\inf_{M_S\ne\C}\kappa_S,\qquad q=\inf_{M_S\ {\rm nonabelian}}\kappa_S .
+\]
+Since every nonabelian algebra is nonscalar, $\ell\le q$. Use $0/0=0$, a positive number over zero equal to infinity, $\inf\varnothing=\infty$ and $0\cdot\infty=0$. The \emph{profile} consists of the sector \emph{entries} $(\kappa_S,[M_S,\tau_S])$. Brackets denote the trace-preserving isomorphism class.
+
+\begin{mainthm}[Preparation budgets under complete linewidth contact]\label{prices}
+For the tori and contact of \eqref{experiment}, let $B_L\ge0$ and $b_0=\limu B_L$. If $b_0=\infty$, then
+\begin{equation*}\tag{C1}\label{price}
+ \boxed{\displaystyle F_\eta(B)=\max\frac{1+x+2y+\chi+2\sqrt{x^2-\chi^2}}4}
+ \quad
+ \begin{gathered}
+ x,y,\chi\ge0,\quad qx+\ell y\le1,\\
+ \chi\le x,\quad x+2y+\chi\le1 .
+ \end{gathered}
+\end{equation*}
+If $b_0<\infty$, then
+\begin{equation*}\tag{C2}\label{boundedlaw}
+ F_\eta(B)=V_{b_0}(M)=\sup_{\kappa_S=0} V_{b_0}(M_S),
+\end{equation*}
+where for a tracial algebra $(A,\tau)$, $t=\tr_2\otimes\tau$, $V_b(A)$ is the supremum of $t(CJ)/2$ over bounded positive $C,J\in M_2(A)$ satisfying
+\[
+ \tr_2 J=1,\qquad (\id\otimes\tau)C=I/2,\qquad
+ T=\tr_2 C,\qquad \tau(T\log T)\le b .
+\]
+Here $\tr_2$ traces out the qubit and $0\log0=0$. At zero this gives Theorem~\ref{law}. In both regimes a single write and reader per size achieve any prescribed accuracy throughout $[0,e^{ch}]$ in the ultralimit for some $c>0$.
+\end{mainthm}
+
+At fixed $b_0$ the profile determines the score. In \eqref{price} the qubit branch has probability $x$ and price $q$. A distinct classical message has probability $y$ and price $\ell$. Their unnormalized reference biases are $\chi$ and $y$. The remaining mass $1-x-y$ must carry bias $-(\chi+y)$, as in \eqref{tilt} for $y=0$. In \eqref{boundedlaw} the entropy constraint applies to the \emph{entire} mean. Under the floor \eqref{floor} we assert only Theorem~\ref{law}'s thermal upper bound.
+
+\paragraph{Evaluating the maximum.}
+For $0\le x\le1$, $qx\le1$, first take the largest feasible $y$ at $\chi=0$, then take
+\[
+ \chi=\min(x/\sqrt5,1-x-2y).
+\]
+Indeed differentiation at fixed $x,y$ gives this choice for $x>0$. Increasing $y$ gains twice its increment in the numerator and can reduce the available tilt by at most twice that increment. The loss per unit tilt is at most one. Split the $x$ interval at changes of these affine choices. The value on each piece is affine or $(1+\sqrt{x^2-(1-x-2y)^2})/2$. Test endpoints and any interior stationary point of the quadratic under the root.
+
+When $\ell=q<\infty$, replacing $(x,y)$ by $(x+y,0)$ is feasible and increases the square root by at least $y$. The resulting value increases with $x$ up to one, by the two pieces of \eqref{tilt}. Thus $\ell=q=2$ gives exactly the half-budget example. More generally with both prices positive and finite, an optimum with $0<x<1$ has positive tilt. Indeed if $\chi=0$ and there is no room to tilt, then $y=(1-x)/2>0$. For small $t>0$ change $(x,y,\chi)$ by $t(\ell/q,-1,2-\ell/q)$. Since $\ell\le q$, the tilt stays nonnegative. Cost and total balance are unchanged and the numerator gains $2t\ell/q+O(t^2)$. At $\ell=0$ the optimum takes $\chi=0$ and $y=(1-x)/2$. At $x=1$ balance forces zero tilt.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Sample & Power $\eta$ & Thermal algebra $M$ & Thermal score\\
+\midrule
+Zero Hamiltonian & all & $\C$ & $1/4$\\
+Square torus, general & all & abelian & $\le 1/2$\\
+Periodic square magnet & $0<\eta\le1$ & $\C^2$ & $1/2$\\
+Four-dimensional box & $0<\eta\le1$ & $M_3(\C)$ & $3/4$\\
+Box with a magnet & $0<\eta\le1$ & $M_3(\C)\oplus M_3(\C)$ & $5/6$\\
+Box with moving defects & $0<\eta\le1$ & $M_3(\C)$ & $3/4$\\
+\midrule
+Cubic crystal \cite[Theorem B]{crystal} & $0<\eta\le\eta_{\rm cr}$ & type II & $1$\\
+Perturbed plaquette code \cite{lmf} & $0<\eta\le1$ & unital $M_{64}(\C)$ inside & $1$\\
+\midrule
+Six-dimensional Hamiltonian & $5/4$ & $\C$ & $1/4$\\
+Three-dimensional Hamiltonian & $5/4$ & $\C$ & $1/4$\\
+\midrule
+\multicolumn{2}{@{}l}{Prepared writes at the same powers} & Budget in nats & Score\\
+\midrule
+\multicolumn{2}{@{}l}{Square torus, general} & arbitrary & $\le1/2$\\
+\multicolumn{2}{@{}l}{Four-dimensional box, with or without magnet} & $\log(3/2)$ & $1$\\
+\multicolumn{2}{@{}l}{Six-dimensional Hamiltonian} & $L^4\log 2$ & $\ge(3+\sqrt5)/8$\\
+\multicolumn{2}{@{}l}{Six-dimensional Hamiltonian} & $2L^4\log 2$ & $1$\\
+\multicolumn{2}{@{}l}{Three-dimensional Hamiltonian} & $(L\log 2)/2$ & $3/8$\\
+\bottomrule
+\end{tabular*}
+\caption{Bell overlaps for thermal and prepared writes. Magnets and boxes have $\beta=30$ and unit check cost. Section~\ref{motion} specifies the moving terms. The crystal and plaquette rows use the results cited in Section~\ref{applications} under their stated hypotheses, at $1\le\beta\le2$ and $\beta\ge\beta_0$, respectively. The two Hamiltonians of Section~\ref{tables} use $a=s=\beta=1$. Proposition~\ref{ordinary} and the argument just after it give their thermal rows. Their prepared scores follow from Section~\ref{storage} and Corollary~\ref{costs}. The square rows and the prepared box rows use Corollaries~\ref{squarepaid} and~\ref{binary}.}\label{landscape}
+\end{table}
+
+\paragraph{What the limit remembers.}
+Use the magnet on even squares and zero Hamiltonian on odd squares. At $\eta=1$ the two choices of parity in $\cU$ give $1/2$ and $1/4$ by Table~\ref{landscape}. Even for fixed $\cU$, the order of operations in \eqref{experiment} matters. Allowing $c$ to vary with $L$ could keep the waiting time bounded.
+
+\paragraph{Relation to earlier results.}
+Bravyi and Terhal bound the energy barrier for local two-dimensional stabilizer codes of bounded incidence \cite[Theorem 2]{bt}. Alicki, Fannes and Horodecki bound the Davies gap in Kitaev's two-dimensional model \cite[Theorem 2]{afh}. In four dimensions Alicki, M.~Horodecki, P.~Horodecki and R.~Horodecki study relaxation times of protected observables in the weak coupling limit \cite[abstract]{ahhh}. Ma, Khemani and Sang deduce storage under quasi-local dynamics with a frustration-free steady state given a path with stable clustering to a zero-temperature code of diameter $L/2$ \cite[Theorem 3]{mks}. For squares we use the thermal commutator estimate of \cite[Theorem B]{plane}.
+
+Blume-Kohout, Ng, Poulin and Viola relate noiseless codes to fixed states and describe the matrix structure of fixed spaces \cite[Theorems 2--3]{bknv}. Kuperberg classifies bulk embeddings of hybrid memories \cite[Theorem 1.1]{kup}. Salzmann and Singh study exact transmission of hybrid algebras \cite[abstract]{ss}. Peripheral spaces control storage at large times for a fixed channel \cite[Theorem 2.3]{frt} and give finite-time bounds for its powers \cite[Theorem 3.1]{sd}. Here size grows with waiting time. For thermal writes we optimize a single Bell overlap with both marginals prescribed. The trace weights of the surviving blocks affect the answer even at fixed block sizes.
+
+Bergamaschi, Chen and Vazirani relate approximate detailed balance to metastability \cite[Appendix C, Lemma C.1 and Theorem C.2]{bcv}. Wang, Ye and Chen compare entropy production with approximate detailed balance \cite[Appendix B, Theorem B.1]{wyc}. Bergamaschi, Gheissari and Liu study mixing within logical sectors \cite[abstract]{bgl}. Here the cost of a general joint state must be assigned to sectors even when the associated events are much rarer than the error of an unconditional estimate.
+
+\paragraph{Reading guide.}
+For the thermal law, Sections~\ref{algebra}--\ref{realize} reduce the channel problem to two positive matrices. Section~\ref{balance} solves it. The examples in Sections~\ref{samples}--\ref{applications} need only the statement of Theorem~\ref{law}. For preparation, start with the sector tests in Section~\ref{sectors}. Section~\ref{cuts} sorts a joint state by its likelihood relative to equilibrium, then finds an event on the material for each significant piece. Sections~\ref{growing}--\ref{bounded} finish the optimization. The contact estimate can be taken from Appendix~\ref{endpoint}. For the separation alone read Sections~\ref{tables}--\ref{storage}, which use Theorem~\ref{law} and do not require the price converse. Section~\ref{exchange} adds quantitative cost bounds.

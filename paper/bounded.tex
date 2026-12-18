@@ -1,0 +1,67 @@
+\section{Bounded budgets and the entropy of the mean}\label{bounded}
+Now $b_0=\limu B_L<\infty$. A loss of even a bounded amount in pricing the likelihood slices could change the answer. We keep the full likelihood up to a fixed cutoff and account for the missing mass as a single outcome.
+
+\subsection{Converse for a positive limiting cap}
+In Lemma~\ref{grid} take $C_L=\min(R,\Lambda I)$ by spectral calculus, $\Lambda>1$. Its loss is
+\[
+ e_L=1-\varphi'(C_L)\le
+ \frac{B_L+\log 2+2\delta+2/e}{\log\Lambda},
+\]
+using $-a\log a\le 1/e$ on $[0,1]$. The function $s'\mapsto\min((s')^2,\Lambda)$ is $2\sqrt\Lambda$-Lipschitz for $s'\ge0$. In the joint eigenbasis of $R,K'$ this gives
+\[
+ \hs{[D',C_L]G'}\le2\sqrt\Lambda\hs{[D',\sqrt R]G'} .
+\]
+The entries commute with $K'$. At fixed cutoff, undoing the rounding as in Lemma~\ref{secondcut} gives bounded whole-sample representatives defining $C\ge0$ in $M_2(M)$. Proposition~\ref{lift} applies to this substate, replacing $G'$ by $G$ with small error. Since $G'C_LG'\le\rho_0$, the discarded score is at most $e_L$.
+
+Write $T_L=\tr_2 C_L$ and $T=\tr_2 C$. The retained material substate $\sigma'T_L$ commutes with $\sigma'$. For binary entropy $H_2$ we have
+\begin{equation}\label{meanentropy}
+ (1-e_L) D\big(\sigma'T_L/(1-e_L)\Vert\sigma'\big)
+ \le B_L+2\delta+H_2(e_L).
+\end{equation}
+Indeed the weighted average of the costs of normalized retained and removed pieces exceeds their mixture's cost by at most the entropy of the label. Subtract the mixture cost and use log monotonicity since the mixture dominates each weighted piece. Drop the nonnegative removed cost. On the left we have
+$\tr\sigma'T_L\log T_L-(1-e_L)\log(1-e_L)$.
+Uniform polynomial approximation of $s'\log s'$ on $[0,2\Lambda]$ passes this to the limiting trace at fixed cutoff. This controls the complete mean, even when individual binary tests on the mean would be weaker.
+
+For large $\Lambda$ normalize $C$ by $1-\limu e_L$. The reference error is $O(\limu e_L)$ by positivity of the removed state. Repair in the trace algebra with material density one. Convexity and \eqref{meanentropy} bound the cost by $b_0+o_{\Lambda\to\infty}(1)$. For $b_0>0$ mix further with $I_2/2\otimes 1$ in vanishing proportion if needed to meet the cap exactly. Score losses vanish, proving the upper bound $V_{b_0}(M)$.
+
+\subsection{Lifting and the zero endpoint}
+For any $\kappa_S=0$ we have $p_S\to1$. Use the lift of Proposition~\ref{lift} for a feasible pair in \eqref{boundedlaw}. Call the material partial trace of the normalized matrix inside the sandwich $T'_L$. It is bounded for fixed target and its moments in $WW^*$ approach those of $T$ to the chosen accuracy. The physical mean is $G Z_L G$, where
+\[
+ Z_L=\sqrt S\,T'_L\sqrt S/p_S.
+\]
+We have $\hs{W-G}=o(1)$ since $(1-\sqrt S)^2\le1-S$. Hence $\hs{[T'_L,G]}=o(1)$. Moving $G$ past $T'_L$ and using $\hs{(1-\sqrt S)G}=o(1)$ gives $\hs{(Z_L-T'_L)G}=o(1)$. Telescope powers, moving $G$ past each bounded power of $T'_L$ in the same way. Uniform polynomial approximation now gives $\tr\sigma Z_L\log Z_L$ as close as desired to $\tau_S(T\log T)$ in the limit.
+
+For positive $Z$ with $\tr\sigma Z=1$,
+\[
+ D(GZG\Vert\sigma)\le \tr\sigma Z\log Z .
+\]
+In an eigenbasis of $Z$, prepare $G|i\rangle/\sqrt{\sigma_{ii}}$ from the two classical laws $\sigma_{ii} Z_i$ and $\sigma_{ii}$ and use data processing. Repair the reference and mix with the Gibbs replacer if needed, losing arbitrarily little for $b_0>0$. Since $I$ gives a zero-price entry, this proves both equalities in \eqref{boundedlaw} at positive limiting caps.
+
+If $b_0=0$, every allowed mean approaches $\sigma$ in trace norm by Pinsker. Replace the mean in a purification by replacing its square-root coefficient matrix by $G$, keeping the purifying isometry after enlarging the environment. Powers--St{\o}rmer and partial trace give a joint state at vanishing trace distance with exact Gibbs mean. Repair its reference with the same mean. Theorem~\ref{law} gives the upper bound. Conversely every feasible $C$ at zero in a zero-price entry has $T=1$ by strict convexity. Use the exact-mean lift of Section~\ref{sectors} with probability $p_S$ and otherwise a replacer of mean $G(1-S)G/(1-p_S)$, omitting that branch when $p_S=1$. This is exactly thermal with loss at most $1-p_S=o(1)$. Proposition~\ref{opt} evaluates the whole-sample entry. This completes Theorem~\ref{prices}.
+
+\subsection{An explicit part of the bounded curve}
+Let $x_b(p)$ be the largest $x\in[p,1]$ with
+\[
+ d(x\Vert p)=x\log(x/p)+(1-x)\log((1-x)/(1-p))\le b ,
+\]
+using zero summands at zero numerator and infinity at unsupported positive mass.
+
+\begin{cor}[Paired fraction]\label{binary}
+For $p_2=1-r$ and finite $b\ge0$,
+\[
+ V_b(M)\le (1+x_b(p_2))/2 ,
+\]
+with equality for $2a_*\le r$. The least limiting cap for perfect qubit overlap is $-\log p_2$, infinite for $p_2=0$. In particular the protected qutrit costs $\log(3/2)$ for certainty with or without a balanced sign.
+\end{cor}
+\begin{proof}
+In a block of size $2j+v$, $v=0,1$, the effect $J/2$ has ordinary trace $j+v/2$. Filling its diagonal budget in decreasing eigenvalue order of $C$ gives at most the sum of the first $j$ eigenvalues plus $v/2$ times the next. The first $j$ eigenvectors have combined material Schmidt support of dimension at most $2j$. For a material projection $P$ of that rank containing the support, this bounds the overlap with ordinary trace by $(\tr C+\tr TP)/2$. On finitely many type I sizes do this on finite partitions of the centers, averaging both matrices as in Proposition~\ref{opt}. The projection is constant on each piece so has the same pairing with the original mean. Use identity on all remaining sizes and the type II part. Refine partitions and increase the size cutoff. The assembled projections have trace tending to $p_2$. Jensen's inequality on the spectral measure of $T$ in the two compressed trace functionals gives $d(\tau(TP)\Vert\tau P)\le\tau(T\log T)$. Closedness of the sublevel gives the bound.
+
+On the full paired projection, including type II, put mean density $x/p_2$, $x=x_b(p_2)$, with perfect transmission as in Proposition~\ref{opt}. Assign density $(1-x)/(1-p_2)$ on the residual coordinates. For $2a_*\le r$ the polygon argument there gives pure reference directions summing to zero with those weights. Decode the corresponding conjugate states. Omit absent parts at $p_2=0,1$. The score is $(1+x)/2$ at cost $d(x\Vert p_2)$. Even with an oversized atom, $x=1$ needs only the pairs. This proves the price of certainty by the upper bound at $x=1$.
+\end{proof}
+
+A lone qutrit has a \emph{heavy atom}, meaning that one residual weight exceeds the sum of the others. Write its mean populations as $a',b',c'$ with $a'\ge b'\ge c'>0$ and $a'-b'\le c'$. The vector $\sqrt{a'}|00\rangle+\sqrt{b'}|11\rangle$ on the pair, balanced by the last level as in \eqref{tilt}, gives
+\[
+ F=\frac{a'+b'+2\sqrt{a'b'}}2+\frac{c'+a'-b'}4,\qquad
+ B=\sum_{v=a',b',c'} v\log(3v)
+\]
+where the sum counts multiplicities. At $0<c'<1/3$ a small splitting of an equal pair costs quadratically and gains linearly. Increasing $c'$ by order $(a'-b')^2$ restores the budget since the derivative along equal pairs is $\log(2c'/(1-c'))<0$. This improves on equal pairing at that cost. The exact general answer with a heavy atom remains the optimization \eqref{boundedlaw}.

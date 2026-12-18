@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: Please cite the paper.
+type: software
+title: "Two prices govern qubit storage as budgets grow: Thermal and prepared writes under complete linewidth contact"
+version: "2.0.1"
+doi: "10.5281/zenodo.25311716"
+date-released: '2026-12-17'
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25311716"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25344790"
+    description: "Version 2.0.1"
+authors: [{"family-names": "Douglas", "given-names": "Seth", "orcid": "https://orcid.org/0009-0007-4708-3252"}, {"family-names": "Mghirbi", "given-names": "Nidhal", "orcid": "https://orcid.org/0009-0005-6534-1118"}]
+keywords: ["thermal quantum memory", "Bell fidelity", "Gibbs states", "finite von Neumann algebras", "passive quantum memory", "self-correcting quantum memory", "preparation cost", "positive temperature"]

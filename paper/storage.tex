@@ -1,0 +1,124 @@
+\section{What equilibrium misses in six dimensions}\label{storage}
+We show why the plane signs in the typical minus arrangement lose their signal, then store a qubit in the rare plus arrangement. This proves Theorem~\ref{hidden} independently of Section~\ref{exchange}.
+
+\subsection{What the plane signs can do}
+At fixed selectors each plane has two ferromagnetic zero-field Ising grids, primal and dual, with bond strengths set by \eqref{rule}. Spin-flip symmetry gives zero mean spin. We check equilibrium order directly through long-range spin correlations within each grid.
+
+Condition on $\Omega_-$. In either grid the two-spin correlation equals the probability of connection by occupied edges. Indeed the conditional spins in \eqref{expansion} are constant on occupied components with independent fair choices on different components. Every vacant edge has defective anchor. If two fixed vertices are disconnected, the edge boundary of one's occupied component is vacant. Its dual splits into cycles, and crossing it along a path to the other vertex gives odd parity. If every such cycle has length below $L/4$, at least one surrounds one of the two vertices in a lifted box. This follows by splitting closed walks into simple loops and using mod-two intersection with the path. A longer loop already uses at least $L/4$ edges. The same argument works on the dual grid.
+
+Each loop's anchors are connected in the site graph, hence in a single maximal hull, except on the event of an object component reaching $M_0$, which costs $o(1)$. For explicit slack, the proof of Lemma~\ref{walls} gives hull volume at most $10^{14}j^{6/5}$ for $d=6$. Thus loops of length at least $L/4$ require $j\ge c_1 L^{5/6}$ and have probability $o(1)$. A shorter surrounding loop has length at most twice the hull volume and some root of the defining object component lies within $10^{16}j^{6/5}$ of the enclosed vertex by connectedness. For a specified root the same whole-wall count at size $j<M_0$ costs at most $(10^{11})^{2j}e^{-(A-1000)j}$. At a given site at most $2(12+64)=152$ possible roots have support there, counting the incident bonds and anchored flags in both copies. A union bound over roots near either vertex costs at most
+\[
+ 2\sum_{j\ge1} 152(3\cdot10^{16}j^{6/5})^6(10^{11})^{2j}e^{-(A-1000)j}<1/4 .
+\]
+Thus the correlation is at least $3/4-o(1)$ uniformly over pairs in a grid, also unconditionally since $p_-\to1$. We next show why this order need not preserve information at power $5/4$.
+
+\begin{lem}[Removing the plane spins]\label{remove}
+For either Hamiltonian let $\sigma_0$ be the state after tracing out the plane spins. Pinch a Hermitian contraction $Y$ in selectors and plane spins and average its diagonal blocks over the conditional plane law at each selector, obtaining $Y_0$. With identity lifted back on the planes,
+\begin{equation}\label{removeeq}
+ \gs{Y-Y_0}^2+g_{\sigma_0}(Y_0)\le e^{CL}g_\sigma(Y).
+\end{equation}
+Here the reduced gradient uses complete orthonormal lists on the remaining site slots.
+\end{lem}
+\begin{proof}
+Each bit pinch is the average of identity and conjugation by its Z, hence an orthogonal projection in the right norm since this Z preserves $\sigma$. They commute, so their total squared loss is bounded by the sum of individual losses, each controlled by a site commutator. Single-slot operators are linear combinations of the normalized site letters at fixed cost.
+
+Given selectors $b$, the plane grids are independent, also independent of the remaining bulk state $\sigma_b$. Work with matrix values in the Hilbert space of right norm for $\sigma_b$. Product variance is at most the sum of single-grid conditional variances by expansion in product bases with constant first vector. For each grid take two independent configurations and exchange sites in row order. Half the expected squared difference of their values gives the variance. Telescope across the $L^2$ steps and square with factor $L^2$. At each prefix only $O(L)$ bonds near the seam, including periodic edges, change their summed energy. Thus the pair weight changes by a factor at most $e^{CL}$. The prefix exchange is bijective. After changing variables each increment is either zero or one bit flip in the first configuration. The squared flip differences cost at most the corresponding squared commutator of the original $Y$ with that X, by retaining the block from the original classical column to the flipped row. Summing proves the first estimate with polynomial factors absorbed.
+
+For a contraction $U$ on $k$ sites of one or two copies, the full Gibbs product $\rho$ satisfies
+\begin{equation}\label{incident}
+ U\rho U^*\le e^{Ck}\rho .
+\end{equation}
+Split off the commuting incident terms, of norm sum $O(k)$, and sandwich their exponential by the remaining Gibbs square root, which commutes with $U$. Scalar upper and lower bounds give the claim. It passes to reduced states by lifting $U$ and tracing out the planes. In the commutator with a reduced letter replace $Y_0$ by $Y+(Y_0-Y)$. Left multiplication costs its norm and right multiplication a fixed constant by \eqref{incident}. Summing proves \eqref{removeeq}, including for selector flips changing the plane law.
+\end{proof}
+
+\subsection{Exchanging two copies}
+Two-replica graphical representations and exchange clusters are used by Redner, Machta and Chayes \cite[abstract]{rmc} and Hasenbusch \cite[abstract]{has}. We use the positivity of groups of terms in a two-copy expansion to control arbitrary operators.
+
+\begingroup\separatehead
+\begin{prop}[Thermal variance in six dimensions]\label{ordinary}
+Uniformly over Hermitian contractions,
+\[
+ \operatorname{Var}_\sigma Y\le o(1)+e^{CL}g_\sigma(Y).
+\]
+In particular $M=\C$ at $\eta=5/4$.
+\end{prop}
+\endgroup
+\begin{proof}
+In \eqref{expansion} change variables in the plane flags alone by complement and exchange. All flag targets now equal $1_{\{b_x=+\}}$. Let $D_-$ consist of sites with plus selector or at least one occupied flag in these variables. For a minus sample these are exactly the defective sites. If every component of $D_-$ has size at most $v=\lceil(\log L)^4\rceil$, the new plane flags carry no class. By \eqref{exchangeid} the original weight is
+\[
+ 2^{2L^4}e^{-A(m(b)+q_f)}\prod_{\rm pairs}2^{f_{\mathsf B}(O)+f_{\mathsf C}(O')}
+\]
+in the new variables. This is a probability calculation. After tracing out plane spins the conditional state is the selector projector times the normalized projector for the occupied bulk checks.
+
+Expand $\rho_2=\sigma_0\otimes\sigma_0$, grouping positive terms $\omega_D$ by the exact union $D$ of the two $D_-$ sets. Bad unions, with a component larger than $v$, have total weight $o(1)$ by Lemma~\ref{walls} on two minus samples and Proposition~\ref{rare}. Impose no further sign restriction on a good group. For each component take its radius-one neighborhood as a block, with remaining sites singleton blocks. Write $U_J$ for swapping all reduced slots in a block $J$ between the copies. Then
+\[
+ U_J\omega_D U_J^*=\omega_D .
+\]
+Indeed exchange the two sets of data on the component. The union stays fixed and outside it both copies have minus sign and vacant flags. Crossing bonds therefore retain their summed cost, and mismatch counts are exchanged. Ranks split across components since occupied columns in distinct components have disjoint row supports. Each occupied bulk check acts within its block, hence the normalized projector factors across blocks. The extra sites have identical selectors in both copies. The exchange is a weight-preserving bijection and precisely implements the physical swap. Remaining singletons have identical free states.
+
+Put $Z=Y_0\otimes I$. For the full swap $U_*$,
+$\|[U_*,Z]\|_{\rho_2}^2=2\operatorname{Var}_{\sigma_0}Y_0$.
+Bad terms cost at most four times their trace. On a good group telescope the full swap into block swaps, using invariance under each right suffix and unitarity on the left. Squaring costs a factor at most $N$. For any fixed block $J$ the sum of the groups selecting it is bounded by $\rho_2$ in positive order. Thus
+\[
+ 2\operatorname{Var}_{\sigma_0}Y_0
+ \le o(1)+N\sum_{J\ {\rm possible}}\|[U_J,Z]\|_{\rho_2}^2 .
+\]
+There are at most $\sum_{j\le3^6v}\binom Nj$ possible nonempty blocks. Within one, telescope into site swaps and use \eqref{incident} on each right suffix. The one-site swap expansion in Section~\ref{samples} bounds its squared commutator by $C g_{\sigma_0}(Y_0)$. This costs in total $e^{O(v\log N)}g_{\sigma_0}(Y_0)$. Since $v\log N=o(L)$, apply Lemma~\ref{remove} with the mean of $Y_0$ as trial scalar for $Y$. This proves the estimate.
+\end{proof}
+
+In three dimensions the same proof gives $M=\C$ at $\eta=5/4$ since the $L$ planes contribute the common factor $2^{2L}$, components of size at most $v=o(L)$ carry no class, only selectors remain after tracing out the planes and $v\log N=o(L)$.
+
+For each $\gamma>0$ the comparison uses $L^{1/4}$ eventually larger than the fixed loss constant divided by $\gamma$. Theorem~\ref{law} now gives thermal score $1/4$ for every free ultrafilter. Each fixed $c>0$ has at least this score by the constant reader. A violating subsequence would belong to some free ultrafilter, so convergence at each such $c$ is ordinary.
+
+\subsection{A reader that needs only the final syndrome}
+For CSS memories under Pauli noise, Drechsler, Oreg and Aharonov relate quantum and classical processes \cite[abstract]{doa}. For complete linewidth contact the mark on each jump is the applied Pauli, including possible selector flips.
+
+Take the site Pauli basis divided by $\sqrt{d_0}$, $d_0=2^{35}$. A label $\lambda$ specifies all classical bits (selectors, auxiliary bulk slots and planes) and the toric X and Z syndrome. Each nonempty label projector $P_\lambda$ has rank $2^{20}$ and energy $E_\lambda$. A site Pauli $U$ permutes these labels by an involution $\pi_U$ and acts unitarily between blocks. With $\Delta E=E_{\pi_U\lambda}-E_\lambda$,
+\[
+ J_{U/\sqrt{d_0},z}P_\lambda
+ =d_0^{-1/2}e^{-(\Delta E)^2-\Delta E/4+\ii z\Delta E}U P_\lambda .
+\]
+Thus $Q$ is block scalar, the coherent correction vanishes, and the drift acts trivially on block-diagonal states. Inserting the blocks in the generator gives exactly the gain for applying $U$ and moving to $\pi_U\lambda$ at rate
+\[
+ r_U(\lambda)=d_0^{-1}e^{-2(\Delta E)^2-\Delta E/2}
+\]
+and the corresponding scalar loss, also with reference. Self marks may be retained. Hence a mixture over these continuous-time paths solves the evolution equation. The total rate is at most $CN$. The ratio of forward to reverse rates is $e^{-\Delta E}$, giving detailed balance for $\pi(\lambda)\propto e^{-E_\lambda}$.
+
+\begin{lem}[Local errors after correction]\label{correct}
+There are deterministic Paulis $C_y$ taking the zero-syndrome code to syndrome $y$ with the following property at all sufficiently large sides. If a site Pauli with code part $U_{\rm tor}$ takes $y$ to $y'$ and all components of both syndrome surfaces at both ends have size at most $w_L=\lfloor L^{19/10}\rfloor$, then $C_{y'}^* U_{\rm tor} C_y$ acts by a scalar on the entire code.
+\end{lem}
+\begin{proof}
+The Z part creates a primal 2-boundary of X violations, the X part a dual 2-boundary of Z violations. All allowed syndromes arise this way. For example the Z violations obey all dependencies of $\partial_4$, hence lie in $(\ker\partial_4)^\perp=\operatorname{im}\partial_4^t$. The other species is independent. Use common-edge adjacency on each grid. Each component of size at most $w_L<L^2$ is a null cycle. Choose once per component a filling of size at most $6L$ times its size by the cut construction in Section~\ref{tables}, breaking ties deterministically. Sum these in each species. For other syndromes fix any realizing Pauli.
+
+Unchanged component fillings cancel up to phase. Per species at most $20\cdot6=120$ faces toggle, incident to at most $480$ edges. Every affected component meets one of these edges and each edge meets at most one component per species per endpoint. Thus the remaining Pauli has zero syndrome and weight at most
+\[
+ 20+2\cdot2\cdot480\cdot6Lw_L=20+11520Lw_L<L^3
+\]
+once, for example, $L^{1/10}>11521$. Both closed 3-chains are then boundaries. Their Paulis are products of stabilizers up to phase. No minimum-weight decoding assumption is required.
+\end{proof}
+
+\paragraph{Avoiding a bad jump.}
+Let $\mathcal B$ consist of labels in $\Omega_+$ with a syndrome component larger than allowed in Lemma~\ref{correct} or with a possible exit from $\Omega_+$ by one selector flip. Then
+\[
+ \pi(\mathcal B\mid\Omega_+)\le CN e^{-\kappa M_0}
+\]
+under the conditional label law. Indeed measure the physical labels in the expansion \eqref{expansion}. Every violated code check is vacant and hence has defective anchor on the plus side. The adjacency of its surface is covered by the site graph. With boundedly many checks per anchor, Lemma~\ref{walls} at $r=M_0$ gives maximum component size $CM_0^{6/5}\le CL^{9/5}=o(w_L)$ outside the stated tail. The lemma also covers exit.
+
+Start the marked process in $\pi(\cdot\mid\Omega_+)$. At each time its law is bounded by $\pi/p_+$ by positivity and stationarity. The expected number of jumps into $\mathcal B$ by time $t$ is at most
+\[
+ \frac{t}{p_+}\sum_\lambda \pi(\lambda)
+ \sum_{U:\pi_U\lambda\in\mathcal B} r_U(\lambda)
+ \le t CN\pi(\mathcal B\mid\Omega_+)
+\]
+by detailed balance. Exit must first visit such a label. Including the initial label, failure therefore costs at most $CN(1+tN)e^{-\kappa M_0}$.
+
+\paragraph{The channels.}
+Identify the code with 20 logical qubits. Draw the initial label as above, set its classical slots, encode the input together with 19 maximally mixed qubits and apply $C_y$. Discard the draw. The reader measures the observed syndrome, undoes its $C_y$, decodes and keeps the first qubit. On good paths Lemma~\ref{correct} telescopes to identity on the logical state with reference. Path weights are input independent. Failure vanishes uniformly up to $e^{cL^{5/4}}$ for every fixed $c>0$. The mixed input gives $P_+\sigma/p_+$ for $P_+=1_{\Omega_+}$, so its cost is $-\log p_+$. Proposition~\ref{rare} and the thermal bound prove Theorem~\ref{hidden}.
+
+The algebra $M_{P_+}$ contains a unital qubit. Transport the first logical matrix units by $C_y$ on each inside label and put zero outside. They commute with energy and $W$. A site Pauli intertwines them between good inside endpoints by Lemma~\ref{correct}. Bad endpoints on either side of a move cost at most a fixed multiple of the conditional tail by the involution and bounded energy change. Thus their relative gradients are small. In the energy basis $[D,X]=b(\ad_K)[F,X]$ for $[K,X]=0$, proving the conditional tests.
+
+\paragraph{Half the known code cost.}
+Apply \eqref{tilt} to the first logical qubit with the same code label law. Use the Gibbs sample on the ordinary branch. Test $\Omega_+$ first and return $|1\rangle$ outside. By stationarity the ordinary branch gives a false positive with probability $p_+$. For $x=1/2$, $\chi=x/\sqrt5$, the logical entropy deficit is at most $\log2$, so convexity bounds cost by $(-\log p_++\log2)/2<L^4\log2$ eventually. At exactly half of $-\log p_+$, reduce $x$ by $o(1)$ to cover the deficit. Both budgets give interval score at least $(3+\sqrt5)/8-o(1)$. At any fixed fraction $0<x<1$ the same argument with $\chi=\min(x/\sqrt5,1-x)$ gives Figure~\ref{fig}.
+
+\paragraph{Parameters.}
+At $\beta=1$ the proof extends to any fixed $a>0$ and real drift. Only the quadratic rate factor changes. Detailed balance persists, though starting sizes may be impractical.

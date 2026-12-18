@@ -1,0 +1,52 @@
+\section{A crystal and a perturbed plaquette code}\label{applications}
+The crystal theorem supplies channels for a class of evolutions. We verify that the linewidth contact belongs to it. The plaquette theorem supplies a Gibbs probability and a decoder identity. There we can work directly with the thermal gradient.
+
+\subsection{A three-dimensional crystal}
+\begin{cor}[Consequence of {\cite[Theorem B]{crystal}}]\label{three}
+Fix the perturbation range in the cited theorem. Take its cubic crystal $H_0$, $1\le\beta\le2$, and a translation-invariant Hermitian perturbation $V$ of that range with $\sup_x\sum_{S\ni x}\|V_S\|\le\eps$ for the stated $\eps$. For $H_0+V$ at $0<\eta\le\eta_{\rm cr}=\frac14\log_\lambda 2$ with the cited dilation $\lambda$, the trace algebra is entirely type II and $F_\eta=1$.
+\end{cor}
+\begin{proof}
+The contact in \cite[\S1.3]{crystal} requires stationary channel propagators, a piecewise continuous Markov generator and a decomposition of the Heisenberg generator into maps on balls. The sum of completely bounded norms must be $O(N)$ and the sum above radius $u$ at most $CNe^{-\mu u}$ for fixed $\mu>0$, including coherent terms.
+
+Here are details of the spatial estimate for our contact, following \cite[after Lemma 3.1 and \S5.1, (4)]{plane}. A local operator $A$ on $S$ has an approximation to $A(t)$ supported within distance $j$ of $S$ with error
+\begin{equation}\label{local}
+ C_q |S|\|A\| e^{v_q|t|-qj}\qquad(q>0).
+\end{equation}
+Indeed fix a unitary $U$ on the exterior and let $f(S,t)$ be the supremum of $\|[D(t),U]\|$ for contractions supported on $S$. In the differential equation only terms $H_Z$ meeting $S$ occur in $[H,D]$. The Jacobi identity gives a homogeneous commutator with their evolved sum and an inhomogeneous term bounded by $2\sum_{Z\cap S\ne\varnothing}\|H_Z\|f(Z,t)$. Integrate out the homogeneous unitary motion. Iterating the resulting inequality counts chains of intersecting terms. There are at most $C|S|$ initial choices and $C$ choices per further step. The integrals give $|t|^n/n!$, so the unexpanded remainder vanishes. To reach the exterior requires $nr_0'\ge j$ for a fixed range bound $r_0'$. Insert $e^{q(nr_0'-j)}$ in the upper bound and sum. Averaging over exterior conjugations yields \eqref{local}.
+
+Completing the square in the jump multiplier gives a translated Gaussian in energy difference and a phase. Its real-time kernel thus has a Gaussian absolute envelope with bounded time shift. Integrating \eqref{local} and differencing consecutive ball approximations gives a summable expansion with any fixed exponential rate. Products such as $M_J=J_{A,z}^*J_{A,z}$ and dissipators have the same property since $X\mapsto P X Q$ has completely bounded norm at most $\|P\|\|Q\|$. For $[H,M_J]$ one pays only polynomial ball volume and a bounded enlargement.
+
+For the correction $B$ use the identity in \cite[\S3]{plane}
+\[
+ \tanh(\beta w/4)=\frac4\beta\int_0^\infty
+          \frac{\sin(tw)}{\sinh(2\pi t/\beta)}\,dt .
+\]
+For $t\le\epsilon j$, write $\sin(t\ad_H)M_J$ as the integral from zero to $t$ of $\cos(u\ad_H)[H,M_J]$. Split the initial expansion of this commutator at radius $j/2$. Apply \eqref{local} to the inner terms and bound the rest by their tail. The truncation error is at most $Ct e^{v t-cj}$ for fixed positive $v,c$. The factor $t$ cancels the singularity at zero. Choose $\epsilon$ small enough that $v\epsilon<c/2$. For $j\ge1$ the remaining integral costs $C_\epsilon\|M_J\| e^{-2\pi\epsilon j/\beta}$. The full correction per letter is uniformly bounded by using $t\|[H,M_J]\|$ near zero and $\|M_J\|$ beyond time one. Differencing the resulting approximations gives exponential ball tails at some fixed rate for $B$ per letter. Integrate each radius over $z$ before summing. There are $O(N)$ letters, and the drift adds $O(N)$ maps of bounded radius and norm. This proves both budgets. Stationarity and channel propagation follow from Section~\ref{algebra}.
+
+Theorem B of \cite[\S1.3]{crystal} specifies “$m\ge cL^{3/2}$ or any smaller register” and invokes its equation (1). Thus for every fixed positive integer $m$ the mean is exactly Gibbs and the diamond error is at most $Ce^{-c_0L^{\eta_{\rm cr}}}$ through $e^{c_0L^{\eta_{\rm cr}}}$ at all sufficiently large sides. For $\eta\le\eta_{\rm cr}$ use $T=e^{cL^\eta}$ with $0<c<c_0$. Testing a Bell input bounds its overlap loss by the diamond error. A single qubit gives $F_\eta=1$. For each fixed $n=2^m$, Proposition~\ref{upper} now gives static Bell overlap one at that dimension. On a homogeneous part of size $b<n$, the ordinary trace of each central matrix approximation to $J$ is $b$, hence $J\le bI$ there by the partitions of Section~\ref{balance}. Its conditional contribution to $t_n(DJ)/n$ with normalized material trace is at most $b/n$. Elsewhere $J\le nI$. Since $\tr_nD=I$, we obtain $1\le 1-w_b(1-b/n)$. Thus $w_b=0$ for all $b<n$. Letting the fixed register range over all $m$ excludes every type I part.
+\end{proof}
+
+\subsection{A perturbed periodic plaquette code}
+\begin{cor}[Consequence of {\cite[Theorem S1 and Lemma S6]{lmf}}]\label{four}
+For the periodic four-dimensional plaquette model of \cite[(1)]{lmf}, take the specified bounded positive coupling interval, a fixed perturbation range, $\|V\|_{\rm loc}\le\epsilon_0$ and fixed finite $\beta\ge\beta_0$ from that theorem. For $0<\eta\le1$ the algebra contains a unital $M_{64}(\C)$ and $F_\eta=1$.
+\end{cor}
+\begin{proof}
+There are six plaquette qubits per cell after grouping by lower corner. In the notation of the cited model
+\[
+ H=-\sum_e J_e A_e-\sum_c J_c B_c+V,\qquad
+ 0<J_{\min}\le J_e,J_c\le J_{\max}<\infty,
+\]
+where $A_e$ is the product of $X$ around an edge and $B_c$ the product of $Z$ on the boundary of a cube. The perturbation bound is on the sum of incident term norms at each qubit. Terms of the same support can be combined to meet the incidence bound.
+
+For the ideal decoder of \cite[\S S1]{lmf}, write $P$ for the good projector and $\overline D$ for a logical matrix in its unital copy of $M_{64}(\C)$. Theorem S1, (S98), bounds the perturbed Gibbs probability of a cluster of at least $u$ ideal checks of either species by $CL^{20}e^{-4u}$. A bad pattern has a cluster of diameter at least $\lfloor L/1000\rfloor$ and hence at least that many checks, as in the proof of \cite[Proposition S6]{lmf}. Thus
+\[
+ p=\tr(\sigma(I-P))\le CL^{20}e^{-4\lfloor L/1000\rfloor}.
+\]
+By \cite[Lemma S6, (S6)]{lmf}, $[A,\overline D]P=0$ for any operator in an allowed region. Each grouped site lies in a nonwinding box of side $L/4000$ at large $L$, so every site letter qualifies. In the order needed for the right norm this gives
+\[
+ \hs{[A,\overline D]G}
+ =\hs{[A,\overline D](I-P)G}
+ \le 2\|A\|\|\overline D\|\sqrt p .
+\]
+This uses only a one-sided identity even when $\sigma$ does not commute with $P$. Hence $g(\overline D)\le CL^4p$ on the logical unit ball. Its matrix units give a unital copy in $M$ with normalized trace by uniqueness. Restricting to a unital qubit gives score one by \eqref{static} and Proposition~\ref{lower}. In particular the write has the prescribed mean even if twirling the logical factor would change the perturbed Gibbs state.
+\end{proof}

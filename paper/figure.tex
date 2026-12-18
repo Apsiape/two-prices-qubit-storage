@@ -1,0 +1,28 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=9.4cm,y=6.6cm,font=\small]
+\foreach \y/\lab in {.25/0.25,.5/0.50,.75/0.75,1/1.00}{
+  \draw[black!13] (0,\y)--(1,\y);
+  \node[anchor=east] at (-.012,\y) {\lab};
+}
+\draw[black!55] (0,1.025)--(0,.25)--(1,.25);
+\foreach \x/\lab in {0/0,.25/25,.5/50,.75/75,1/100}{
+ \draw[black!55] (\x,.25)--(\x,.236);
+ \node[below] at (\x,.232) {\lab\%};
+}
+\node[rotate=90] at (-.145,.625) {Bell overlap};
+\node at (.5,.099) {Budget $B_L$ divided by code cost};
+\draw[thick,black!30,dotted] (.5,.25)--(.5,.654508);
+\draw[rust,thick,dashed] (0,.25)--(1,1);
+\draw[sea,very thick] (0,.25)--(0.690983,0.809017) plot coordinates {(0.690983,0.809017) (0.696133,0.813156) (0.701284,0.817241) (0.706434,0.821274) (0.711584,0.825257) (0.716734,0.829192) (0.721885,0.833080) (0.727035,0.836924) (0.732185,0.840724) (0.737336,0.844482) (0.742486,0.848200) (0.747636,0.851878) (0.752786,0.855518) (0.757937,0.859122) (0.763087,0.862689) (0.768237,0.866222) (0.773388,0.869721) (0.778538,0.873188) (0.783688,0.876622) (0.788838,0.880025) (0.793989,0.883398) (0.799139,0.886742) (0.804289,0.890057) (0.809440,0.893344) (0.814590,0.896604) (0.819740,0.899838) (0.824890,0.903045) (0.830041,0.906227) (0.835191,0.909384) (0.840341,0.912517) (0.845492,0.915627) (0.850642,0.918713) (0.855792,0.921777) (0.860942,0.924819) (0.866093,0.927839) (0.871243,0.930838) (0.876393,0.933816) (0.881543,0.936774) (0.886694,0.939712) (0.891844,0.942631) (0.896994,0.945530) (0.902145,0.948411) (0.907295,0.951273) (0.912445,0.954117) (0.917595,0.956944) (0.922746,0.959753) (0.927896,0.962545) (0.933046,0.965320) (0.938197,0.968079) (0.943347,0.970822) (0.948497,0.973549) (0.953647,0.976260) (0.958798,0.978956) (0.963948,0.981637) (0.969098,0.984303) (0.974249,0.986954) (0.979399,0.989591) (0.984549,0.992214) (0.989699,0.994823) (0.994850,0.997418) (1.000000,1.000000)};
+\fill[sea] (.5,.654508) circle (2pt);
+\fill[rust] (.5,.625) circle (2pt);
+\draw[sea] (.48,.663)--(.433,.863)--(.06,.863);
+\node[above,text=sea,anchor=south west] at (.055,.870) {Opposite biases};
+\node[below,text=sea,anchor=north west] at (.055,.853) {0.6545 at half cost};
+\draw[rust] (.519,.615)--(.606,.411)--(.957,.411);
+\node[above,text=rust,anchor=south east] at (.963,.418) {Independent coin};
+\node[below,text=rust,anchor=north east] at (.963,.401) {0.625 at half cost};
+\end{tikzpicture}
+\caption{For equal positive finite prices, the solid curve gives the optimum as a function of the budget divided by the least code cost. The dashed line mixes perfect transmission with a constant output (score $0.25$). For the six-dimensional Hamiltonian use the known code cost $2L^4\log 2$ to leading order. The solid curve then gives a lower bound in the limit (Section~\ref{storage}).}\label{fig}
+\end{figure}

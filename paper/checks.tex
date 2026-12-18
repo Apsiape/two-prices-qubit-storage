@@ -1,0 +1,35 @@
+\section{Reproducing the finite checks}\label{checks}
+From the \hyperref[archive]{archive} directory with the scripts and data files (\texttt{anc} in the paper source), run
+\begin{verbatim}
+python -I -B alternating.py
+python -I -B split.py
+\end{verbatim}
+The tested versions are Python 3.13 and NumPy 2.4.3, plus CVXPY 1.9.2 and Clarabel 0.11.1 for alternation. In \texttt{cases.json} each pair gives a block size and its mass. Divide by the total mass to get trace weights. The 28 cases include single odd blocks, unequal scalars, mixtures and random lists of two to four blocks (sizes 1--4, masses 1--13). Each line gives the index, rational prediction and numerical score for \eqref{static}. Both scripts reject discrepancies above $3\cdot10^{-5}$. Expect \texttt{PASS alternating} and \texttt{PASS splitting}.
+
+\paragraph{Alternation.}
+Fixing one Choi matrix gives a linear objective in the other. The program alternates complex semidefinite optimizations from three random Hermitian starts, checks both partial traces, the reference marginal and minimum eigenvalues to $2\cdot10^{-6}$, and keeps the best score.
+
+\paragraph{Splitting (joint search).}
+In the weighted Hilbert--Schmidt metric the gradient of $t_2(DJ)$ exchanges the variables. Clip negative eigenvalues of the pair $z$ to obtain $x$. Project $2x-z+0.18\,\mathrm{swap}(x)$ onto the affine constraints to get $y$, then replace $z$ by $z+y-x$. The projection corrects each diagonal sum equally on both diagonals, then subtracts the common traceless reference error tensored with identity from every write. After early stopping or 2,600 steps, keep $x$ if every block is within $10^{-7}$ of its affine projection in Frobenius norm. Report the best retained score over five starts.
+
+\paragraph{Negative controls.}
+Append \texttt{-{}-broken} to each command. Alternation drops the imbalance penalty and should fail on case 1 (scalar). Splitting looks for the largest residual atom only in scalar blocks and should fail on case 3 (qutrit). Expect \texttt{FAIL} and a nonzero exit. Agreement tests only the listed cases and certifies neither global optimality nor the dynamics.
+
+
+\paragraph{Finite local rules.}
+Both scripts check the binary bond and ternary penalties, path types and signed cubical boundaries in \texttt{local.json}. Triples give axis, low and high coefficients modulo three. Drop cells in removed facets. The clock shifts raw check exponents by minus the face boundary. Both scripts test all $3^8$ pairs for the two permitted transitions. Section~\ref{motion} gives the amplitude. Splitting also checks that the boundary squares to zero.
+\paragraph{The two selector tables.}
+Run \texttt{python -I -B compare.py} with the same dependencies. It runs \texttt{incidence.py} and \texttt{dual.py} and both negative controls for each. Expect \texttt{PASS incidence}, \texttt{PASS dual} and \texttt{PASS comparison}. Each script alone accepts \texttt{-{}-broken3} or \texttt{-{}-broken6} to corrupt the indicated rule and fail. One changes an offset, the other a target.
+
+In \texttt{table3.json} and \texttt{table6.json}, translate every entry at every site. Slot names v and s denote plane vertex and square, and c, f and e precede the direction sets of 3-, 5- and 1-cells. A check key gives the pair, list 0 or 1 ($\mathsf B,\mathsf C$), then directions. Values give preferred sign, Pauli and a list of slot and displacement pairs. Zero means the anchor and a signed axis means one step. Bonds give costs in units of $A$ on positive axes in equal, unequal, unequal, equal order. Index \texttt{factors} by target bit $t$ and then satisfaction bit. An entry $[i,j]$ gives Gibbs factor $e^{-Ai}+\sqrt2 e^{-Aj}$ with the second term omitted for $j=-1$.
+
+\texttt{incidence.py} enumerates columns against possible rows. \texttt{dual.py} distributes rows to incident columns. They check every support, target, bond and local eigenvalue assignment. Both test row orthogonality for every relative translate. The first also checks X/Z commutation directly. Binary elimination by columns and independently by rows gives ranks $630,315$ in code-first order for each bulk pair on the side-two torus, defects $15$, logical count $20$ and exponent $30$. Both enumerate all $65\,536$ pairs of plane flag sets at side two and recover the plane exponent $-2$ per plane. One uses cycle spaces and the other winding cuts.
+
+\texttt{compare.py} checks the finite rule for \eqref{price} in \texttt{incidence.py} against the cone optimization in \texttt{dual.py}. It requires agreement within $10^{-7}$ on 66 ordered pairs including zero and infinity. The optimization uses $x,y,\chi$ with $v^2+\chi^2\le x^2$ for the square-root term $v$. The program \texttt{dual.py} also constructs the tilted state after tracing out the unused logical qubits, checks its reference, and applies the two reader Kraus matrices, including false positives on the Gibbs sample. These floating-point tests include \eqref{tilt} and the classical and mixture values. They do not test large-size dynamics.
+
+\section{Inputs from earlier papers}
+\begin{itemize}
+\item \cite{plane}, v2.1.0, \S3, Lemmas 3.1--3.2 and the smoothing and interpolation steps in the proof of Proposition 3.4, and \S4, Lemma 4.1, supply \eqref{form}, filtered observation, the norm conversion, \eqref{central} and \eqref{change}. The sweep adapts Lemma 4.2. Section~\ref{applications} uses the ball estimate in \S5.1, (4), and the integral identity following Lemma 3.1. The square applications use Theorems B and D. Appendix~\ref{endpoint} uses the geometry-independent final display of \S16.
+\item \cite{crystal}, v1.0.1, \S1.3, Theorem B and (1), give the register estimate used in Corollary~\ref{three}. The spatial verification is included there.
+\item \cite{lmf}, v1, (1), \S S1, Lemma S6 and (S6), \S S5.4, Theorem S1 and (S98), and the proof of Proposition S6 give the model, one-sided identity and exceptional probability in Corollary~\ref{four}.
+\end{itemize}
